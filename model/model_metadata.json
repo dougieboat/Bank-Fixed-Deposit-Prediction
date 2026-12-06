@@ -1,0 +1,469 @@
+{
+  "model": "XGBoost",
+  "strategy": "none",
+  "params": {
+    "subsample": 0.7,
+    "n_estimators": 400,
+    "min_child_weight": 5,
+    "max_depth": 5,
+    "learning_rate": 0.02,
+    "colsample_bytree": 1.0
+  },
+  "class_weight_params": {
+    "scale_pos_weight": 7.548570077995746
+  },
+  "calibration": "uncalibrated",
+  "random_state": 42,
+  "numeric": [
+    "age",
+    "balance",
+    "campaign_contacts",
+    "prior_contacts",
+    "days_since_prior"
+  ],
+  "categorical": [
+    "job",
+    "marital_status",
+    "education",
+    "credit_default",
+    "housing_loan",
+    "personal_loan",
+    "contact_type",
+    "prior_outcome",
+    "contacted_before"
+  ],
+  "raw_inputs": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "cutoffs": {
+    "Top 10% of the list": 0.23698928952217102,
+    "Top 20% of the list": 0.14667314291000366,
+    "Top 30% of the list": 0.11021582782268524,
+    "Best F1": 0.2001827359199524,
+    "Best value (1 subscription = 10 calls)": 0.10100000351667404,
+    "Default 0.5": 0.5
+  },
+  "value_per_subscription": 10,
+  "cost_per_call": 1,
+  "cleaning": {
+    "never_contacted_code": -1,
+    "max_prior_contacts": 100,
+    "age_range": [
+      18,
+      100
+    ]
+  },
+  "app_url": "https://bank-term-deposit-app.streamlit.app",
+  "repo_url": "https://github.com/dougieboat/Bank-Term-Deposit-Prediction",
+  "train_rows": 36169,
+  "holdout_rows": 9042,
+  "train_rate": 0.11697862810694241,
+  "holdout": {
+    "PR-AUC": 0.3879,
+    "ROC-AUC": 0.7544,
+    "Brier score": 0.0876,
+    "average predicted": 0.1188,
+    "actual rate": 0.117
+  },
+  "holdout_operating": {
+    "Top 10% of the list": {
+      "cut-off": 0.237,
+      "share called": 0.1077,
+      "precision": 0.4148,
+      "recall (capture)": 0.3819,
+      "F1": 0.3976,
+      "lift": 3.5449,
+      "value per 1,000 clients": 339.0843
+    },
+    "Top 20% of the list": {
+      "cut-off": 0.1467,
+      "share called": 0.2016,
+      "precision": 0.3088,
+      "recall (capture)": 0.5321,
+      "F1": 0.3908,
+      "lift": 2.6394,
+      "value per 1,000 clients": 421.0352
+    },
+    "Top 30% of the list": {
+      "cut-off": 0.1102,
+      "share called": 0.3008,
+      "precision": 0.2496,
+      "recall (capture)": 0.6418,
+      "F1": 0.3594,
+      "lift": 2.1334,
+      "value per 1,000 clients": 450.1217
+    },
+    "Best F1": {
+      "cut-off": 0.2002,
+      "share called": 0.1333,
+      "precision": 0.3817,
+      "recall (capture)": 0.4348,
+      "F1": 0.4065,
+      "lift": 3.2625,
+      "value per 1,000 clients": 375.47
+    },
+    "Best value (1 subscription = 10 calls)": {
+      "cut-off": 0.101,
+      "share called": 0.3434,
+      "precision": 0.2306,
+      "recall (capture)": 0.6767,
+      "F1": 0.344,
+      "lift": 1.9707,
+      "value per 1,000 clients": 448.4627
+    },
+    "Default 0.5": {
+      "cut-off": 0.5,
+      "share called": 0.0324,
+      "precision": 0.6485,
+      "recall (capture)": 0.1796,
+      "F1": 0.2813,
+      "lift": 5.542,
+      "value per 1,000 clients": 177.7262
+    }
+  },
+  "lift_table": [
+    {
+      "decile": 1,
+      "clients": 905,
+      "subscribers": 385,
+      "actual_rate": 0.4254,
+      "predicted_rate": 0.45840001106262207,
+      "lift": 3.6357,
+      "cumulative capture": 0.3639
+    },
+    {
+      "decile": 2,
+      "clients": 904,
+      "subscribers": 174,
+      "actual_rate": 0.1925,
+      "predicted_rate": 0.1882999986410141,
+      "lift": 1.645,
+      "cumulative capture": 0.5284
+    },
+    {
+      "decile": 3,
+      "clients": 904,
+      "subscribers": 120,
+      "actual_rate": 0.1327,
+      "predicted_rate": 0.125900000333786,
+      "lift": 1.1345,
+      "cumulative capture": 0.6418
+    },
+    {
+      "decile": 4,
+      "clients": 904,
+      "subscribers": 81,
+      "actual_rate": 0.0896,
+      "predicted_rate": 0.10000000149011612,
+      "lift": 0.7658,
+      "cumulative capture": 0.7183
+    },
+    {
+      "decile": 5,
+      "clients": 904,
+      "subscribers": 68,
+      "actual_rate": 0.0752,
+      "predicted_rate": 0.08269999921321869,
+      "lift": 0.6429,
+      "cumulative capture": 0.7826
+    },
+    {
+      "decile": 6,
+      "clients": 904,
+      "subscribers": 68,
+      "actual_rate": 0.0752,
+      "predicted_rate": 0.06930000334978104,
+      "lift": 0.6429,
+      "cumulative capture": 0.8469
+    },
+    {
+      "decile": 7,
+      "clients": 904,
+      "subscribers": 44,
+      "actual_rate": 0.0487,
+      "predicted_rate": 0.0575999990105629,
+      "lift": 0.416,
+      "cumulative capture": 0.8885
+    },
+    {
+      "decile": 8,
+      "clients": 904,
+      "subscribers": 53,
+      "actual_rate": 0.0586,
+      "predicted_rate": 0.045899998396635056,
+      "lift": 0.5011,
+      "cumulative capture": 0.9386
+    },
+    {
+      "decile": 9,
+      "clients": 904,
+      "subscribers": 38,
+      "actual_rate": 0.042,
+      "predicted_rate": 0.03530000150203705,
+      "lift": 0.3592,
+      "cumulative capture": 0.9745
+    },
+    {
+      "decile": 10,
+      "clients": 905,
+      "subscribers": 27,
+      "actual_rate": 0.0298,
+      "predicted_rate": 0.02419999986886978,
+      "lift": 0.255,
+      "cumulative capture": 1.0
+    }
+  ],
+  "forecast": [
+    {
+      "group": "all clients: all",
+      "clients": 9042,
+      "actual": 1058,
+      "expected": 1074.0,
+      "low (95%)": 1019.2000122070312,
+      "high (95%)": 1128.9000244140625,
+      "inside range": true
+    },
+    {
+      "group": "prior_outcome: failure",
+      "clients": 993,
+      "actual": 106,
+      "expected": 133.1999969482422,
+      "low (95%)": 113.5,
+      "high (95%)": 152.89999389648438,
+      "inside range": false
+    },
+    {
+      "group": "prior_outcome: not contacted",
+      "clients": 7353,
+      "actual": 690,
+      "expected": 681.5999755859375,
+      "low (95%)": 634.7000122070312,
+      "high (95%)": 728.5999755859375,
+      "inside range": true
+    },
+    {
+      "group": "prior_outcome: other",
+      "clients": 393,
+      "actual": 62,
+      "expected": 64.80000305175781,
+      "low (95%)": 51.5,
+      "high (95%)": 78.0999984741211,
+      "inside range": true
+    },
+    {
+      "group": "prior_outcome: success",
+      "clients": 303,
+      "actual": 200,
+      "expected": 194.39999389648438,
+      "low (95%)": 179.0,
+      "high (95%)": 209.89999389648438,
+      "inside range": true
+    },
+    {
+      "group": "contact_type: cellular",
+      "clients": 5934,
+      "actual": 872,
+      "expected": 889.4000244140625,
+      "low (95%)": 840.2999877929688,
+      "high (95%)": 938.5,
+      "inside range": true
+    },
+    {
+      "group": "contact_type: not recorded",
+      "clients": 2509,
+      "actual": 111,
+      "expected": 101.19999694824219,
+      "low (95%)": 82.0,
+      "high (95%)": 120.30000305175781,
+      "inside range": true
+    },
+    {
+      "group": "contact_type: telephone",
+      "clients": 599,
+      "actual": 75,
+      "expected": 83.5,
+      "low (95%)": 68.30000305175781,
+      "high (95%)": 98.5999984741211,
+      "inside range": true
+    },
+    {
+      "group": "housing_loan: no",
+      "clients": 4048,
+      "actual": 663,
+      "expected": 687.7000122070312,
+      "low (95%)": 645.5999755859375,
+      "high (95%)": 729.7999877929688,
+      "inside range": true
+    },
+    {
+      "group": "housing_loan: yes",
+      "clients": 4994,
+      "actual": 395,
+      "expected": 386.29998779296875,
+      "low (95%)": 351.20001220703125,
+      "high (95%)": 421.5,
+      "inside range": true
+    }
+  ],
+  "out_of_time": {
+    "clients tested": 8731.0,
+    "actual rate": 0.2765,
+    "average predicted": 0.156,
+    "PR-AUC": 0.4846,
+    "PR-AUC of random calling": 0.2765,
+    "ROC-AUC": 0.7183,
+    "capture in top 20%": 0.3587,
+    "rate in top 20%": 0.4957
+  },
+  "importance": [
+    {
+      "column": "poutcome",
+      "PR-AUC drop": 0.0814,
+      "SD": 0.0016
+    },
+    {
+      "column": "previous",
+      "PR-AUC drop": 0.0598,
+      "SD": 0.0049
+    },
+    {
+      "column": "contact",
+      "PR-AUC drop": 0.0335,
+      "SD": 0.0029
+    },
+    {
+      "column": "age",
+      "PR-AUC drop": 0.0298,
+      "SD": 0.0048
+    },
+    {
+      "column": "housing",
+      "PR-AUC drop": 0.0219,
+      "SD": 0.0025
+    },
+    {
+      "column": "pdays",
+      "PR-AUC drop": 0.0209,
+      "SD": 0.0033
+    },
+    {
+      "column": "campaign",
+      "PR-AUC drop": 0.014,
+      "SD": 0.0044
+    },
+    {
+      "column": "balance",
+      "PR-AUC drop": 0.013,
+      "SD": 0.0024
+    },
+    {
+      "column": "loan",
+      "PR-AUC drop": 0.0065,
+      "SD": 0.001
+    },
+    {
+      "column": "marital",
+      "PR-AUC drop": 0.0029,
+      "SD": 0.0011
+    },
+    {
+      "column": "education",
+      "PR-AUC drop": 0.0024,
+      "SD": 0.0011
+    },
+    {
+      "column": "job",
+      "PR-AUC drop": 0.0003,
+      "SD": 0.0014
+    },
+    {
+      "column": "default",
+      "PR-AUC drop": 0.0,
+      "SD": 0.0
+    }
+  ],
+  "rate_by_year": {
+    "2008": 0.0505,
+    "2009": 0.1706,
+    "2010": 0.516
+  },
+  "input_options": {
+    "job": [
+      "admin",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ],
+    "marital_status": [
+      "divorced",
+      "married",
+      "single"
+    ],
+    "education": [
+      "primary",
+      "secondary",
+      "tertiary",
+      "unknown"
+    ],
+    "credit_default": [
+      "no",
+      "yes"
+    ],
+    "housing_loan": [
+      "no",
+      "yes"
+    ],
+    "personal_loan": [
+      "no",
+      "yes"
+    ],
+    "contact_type": [
+      "cellular",
+      "not recorded",
+      "telephone"
+    ],
+    "prior_outcome": [
+      "failure",
+      "not contacted",
+      "other",
+      "success",
+      "unknown"
+    ]
+  },
+  "typical_client": {
+    "age": 39.0,
+    "balance": 450.0,
+    "campaign_contacts": 2.0,
+    "prior_contacts": 0.0,
+    "days_since_prior": null,
+    "job": "blue-collar",
+    "marital_status": "married",
+    "education": "secondary",
+    "credit_default": "no",
+    "housing_loan": "yes",
+    "personal_loan": "no",
+    "contact_type": "cellular",
+    "prior_outcome": "not contacted",
+    "contacted_before": "no"
+  }
+}
