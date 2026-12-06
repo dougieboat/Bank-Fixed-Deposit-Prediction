@@ -1,0 +1,8 @@
+﻿{
+  "name": "bank-term-deposit-deck",
+  "private": true,
+  "description": "Builds the bank term deposit slide deck",
+  "dependencies": {
+    "pptxgenjs": "3.12.0"
+  }
+}
