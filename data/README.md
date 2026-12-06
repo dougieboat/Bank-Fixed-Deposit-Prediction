@@ -2,7 +2,7 @@
 
 ## Source
 
-**Bank Marketing** dataset, UCI Machine Learning Repository (dataset 222), donated in 2012.
+**Bank Marketing** dataset, University of California, Irvine (UCI) Machine Learning Repository (dataset 222), donated in 2012.
 
 - Dataset page: https://archive.ics.uci.edu/dataset/222/bank+marketing
 - Zip archive: https://archive.ics.uci.edu/static/public/222/bank+marketing.zip
@@ -11,7 +11,7 @@
 
 ### Citation
 
-Moro, S., Rita, P. and Cortez, P. (2014). *Bank Marketing* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5K306
+Moro, S., Rita, P. and Cortez, P. (2014). *Bank Marketing* [Dataset]. University of California, Irvine (UCI) Machine Learning Repository. https://doi.org/10.24432/C5K306
 
 Paper: Moro, S., Cortez, P. and Rita, P. (2014). A data-driven approach to predict the success of bank telemarketing. *Decision Support Systems*, 62, 22-31. https://doi.org/10.1016/j.dss.2014.03.001
 

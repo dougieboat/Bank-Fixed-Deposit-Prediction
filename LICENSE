@@ -24,10 +24,11 @@ SOFTWARE.
 Data licence
 
 The MIT licence above covers the code in this repository only. The dataset in
-data/bank_marketing.csv is the Bank Marketing dataset from the UCI Machine
-Learning Repository, created by Sergio Moro, Paulo Rita and Paulo Cortez, and
-is shared under the Creative Commons Attribution 4.0 International licence
-(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+data/bank_marketing.csv is the Bank Marketing dataset from the University of
+California, Irvine (UCI) Machine Learning Repository, created by Sergio Moro,
+Paulo Rita and Paulo Cortez, and is shared under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
 
 Source: https://archive.ics.uci.edu/dataset/222/bank+marketing
 DOI: https://doi.org/10.24432/C5K306

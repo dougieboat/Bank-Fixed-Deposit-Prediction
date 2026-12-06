@@ -7,5 +7,7 @@ venv/
 .DS_Store
 *.log
 catboost_info/
+node_modules/
+package-lock.json
 .claude/
 notebooks/outputs/*.joblib
