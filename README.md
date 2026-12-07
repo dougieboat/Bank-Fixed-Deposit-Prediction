@@ -42,8 +42,6 @@ The project covers the full workflow:
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://bank-fixed-deposit-predictor.streamlit.app)
 
-**[bank-fixed-deposit-predictor.streamlit.app](https://bank-fixed-deposit-predictor.streamlit.app)**
-
 No installation needed: open the link in any browser, on a computer or a phone.
 
 - **Check a Client:** enter one client's details to get the chance of subscribing, a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.
