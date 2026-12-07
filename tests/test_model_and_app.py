@@ -39,16 +39,18 @@ def test_probabilities_are_sensible(model):
 
 def test_metadata_has_app_fields():
     meta = json.loads(METADATA_PATH.read_text())
-    for key in ["app_url", "input_options", "typical_client", "cutoffs", "holdout", "lift_table"]:
+    for key in ["app_url", "input_options", "typical_client", "cutoffs", "holdout", "lift_table", "score_table"]:
         assert key in meta
 
 
 def test_app_runs_and_scores_a_client():
     at = AppTest.from_file(APP, default_timeout=120).run()
     assert not at.exception
-    at.button[0].click().run()          # "Estimate the chance of subscribing"
+    first = at.session_state["last_chance"]          # the client is scored as soon as the page opens
+    assert 0 < first < 1
+    at.number_input[0].set_value(65).run()           # an older client: the score updates straight away
     assert not at.exception
-    assert any("Chance of subscribing" in m.label for m in at.metric)
+    assert at.session_state["last_chance"] != first
 
 
 def test_app_scores_the_sample_list():
@@ -56,7 +58,7 @@ def test_app_scores_the_sample_list():
     sample_button = [b for b in at.button if "sample" in b.label.lower()][0]
     sample_button.click().run()
     assert not at.exception
-    assert any("Clients on the list" in m.label for m in at.metric)
+    assert at.session_state["scored_rows"] == 300
 
 
 def test_contacted_before_shows_extra_fields():
@@ -64,3 +66,10 @@ def test_contacted_before_shows_extra_fields():
     before = len(at.number_input)
     at.checkbox[0].check().run()
     assert len(at.number_input) == before + 2
+
+
+def test_every_calling_rule_works():
+    at = AppTest.from_file(APP, default_timeout=120).run()
+    for option in at.sidebar.radio[0].options:
+        at.sidebar.radio[0].set_value(option).run()
+        assert not at.exception

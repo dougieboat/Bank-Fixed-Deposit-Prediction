@@ -1,6 +1,11 @@
 # No theme.base here, so "System" follows the phone, computer or browser setting.
 # The light and dark palettes below are used when a visitor picks Light or Dark.
 
+[theme]
+font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+baseRadius = "0.6rem"
+
 [theme.light]
 primaryColor = "#1f6fb2"
 backgroundColor = "#ffffff"
@@ -12,6 +17,9 @@ primaryColor = "#5aa9e6"
 backgroundColor = "#0f1720"
 secondaryBackgroundColor = "#1b2633"
 textColor = "#e8edf3"
+
+[client]
+toolbarMode = "minimal"
 
 [server]
 headless = true

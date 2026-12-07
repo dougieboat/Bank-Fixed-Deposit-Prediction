@@ -44,6 +44,18 @@ def app_fields(X_train):
             "typical_client": typical}
 
 
+def score_table(probabilities, actual):
+    """For calling the top 1% to 100% of the holdout list: the lowest chance called, subscribers reached and hit rate."""
+    order = np.argsort(-probabilities)
+    p, y = probabilities[order], actual[order]
+    rows = []
+    for share in range(1, 101):
+        n = max(1, round(len(p) * share / 100))
+        rows.append({"share": share, "cutoff": float(p[n - 1]),
+                     "capture": float(y[:n].sum() / y.sum()), "hit_rate": float(y[:n].mean())})
+    return rows
+
+
 def main():
     settings = json.loads(SETTINGS_PATH.read_text())
     results = json.loads(RESULTS_PATH.read_text())
@@ -78,6 +90,7 @@ def main():
         "out_of_time": results["out_of_time"],
         "importance": results["importance"],
         "rate_by_year": results["data"]["rate_by_year"],
+        "score_table": score_table(holdout_p, y_test.to_numpy()),
         **app_fields(X_train),
     }
     METADATA_PATH.write_text(json.dumps(metadata, indent=2, default=str))
