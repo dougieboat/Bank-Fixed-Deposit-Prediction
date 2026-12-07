@@ -48,4 +48,4 @@ The smaller sample (bank.csv) and the bank-additional files are not used, and th
 | pdays | Days since the client was last contacted in an earlier campaign (-1 means never) |
 | previous | Number of contacts before this campaign |
 | poutcome | Outcome of the earlier campaign |
-| y | Did the client subscribe to a term deposit? (yes/no) |
+| y | Did the client subscribe to a fixed deposit? (yes/no). The original data says "term deposit". |

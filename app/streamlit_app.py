@@ -1,6 +1,6 @@
-"""Bank Term Deposit Predictor (Streamlit app).
+"""Bank Fixed Deposit Predictor (Streamlit app).
 
-Scores how likely a bank client is to take a term deposit if called, using only what the
+Scores how likely a bank client is to take a fixed deposit if called, using only what the
 bank knows before the call, and ranks a whole call list so the most promising clients are
 called first. It loads one saved pipeline (cleaning, preparation and model).
 """
@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))  # the saved pipeline uses the cleaning function i
 from src.batch_checks import MAX_ROWS, check_batch  # noqa: E402
 from src.config import METADATA_PATH, MODEL_PATH, RAW_INPUTS, SAMPLE_PATH, TARGET_RAW  # noqa: E402
 
-st.set_page_config(page_title="Bank Term Deposit Predictor", layout="wide")
+st.set_page_config(page_title="Bank Fixed Deposit Predictor", layout="wide")
 
 MAX_MB = 20  # same as server.maxUploadSize in .streamlit/config.toml
 THEMES = ["System", "Light", "Dark"]
@@ -201,8 +201,8 @@ with st.sidebar:
     st.markdown(f"**Call cut-off: {pct(call_cut)}**")
     st.caption(f"Call priority tiers: High from {pct(cut_high)}, Medium from {pct(cut_medium)}, Low below that.")
 
-st.title("Bank Term Deposit Predictor")
-st.write("Estimates how likely a client is to **take a term deposit if the bank calls them**, using only what the bank "
+st.title("Bank Fixed Deposit Predictor")
+st.write("Estimates how likely a client is to **take a fixed deposit if the bank calls them**, using only what the bank "
          "knows before the call, and ranks a call list so the most promising clients are called first.")
 
 tab_single, tab_batch, tab_model, tab_about = st.tabs(
@@ -418,7 +418,7 @@ with tab_about:
     st.subheader("About this tool")
     st.write(
         f"Built from {meta['train_rows'] + meta['holdout_rows']:,} phone calls made by a Portuguese bank between May 2008 "
-        "and November 2010 to sell term deposits. It uses only what the bank knows **before** a call: the client's "
+        "and November 2010 to sell fixed deposits. It uses only what the bank knows **before** a call: the client's "
         "details, loans and balance, how they will be called, how often they have been called in this campaign and "
         "what happened in earlier campaigns. Call length, day and month are left out (see the write-up for why).")
     st.markdown(
@@ -432,7 +432,7 @@ with tab_about:
 
 | Term | Meaning |
 |---|---|
-| Term deposit | Money left with the bank for a fixed period at an agreed interest rate. |
+| Fixed deposit | Money left with the bank for a fixed period at an agreed interest rate. Also called a term deposit or fixed-term deposit (Portugal, the UK and Australia) or a time deposit or certificate of deposit, CD (the USA). |
 | Chance of subscribing | The model's probability that the client takes a deposit if called, checked against real outcomes. |
 | Call priority | High: top 10% of scores. Medium: the next 20%. Low: the rest. |
 | Expected subscriptions | The sum of the chances for a group of clients. |

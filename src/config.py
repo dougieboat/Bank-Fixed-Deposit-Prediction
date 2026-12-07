@@ -4,14 +4,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-REPO_URL = "https://github.com/dougieboat/Bank-Term-Deposit-Prediction"
-APP_URL = "https://bank-term-deposit-app.streamlit.app"
+REPO_URL = "https://github.com/dougieboat/Bank-Fixed-Deposit-Prediction"
+APP_URL = "https://bank-fixed-deposit-predictor.streamlit.app"
 DATA_PATH = ROOT / "data" / "bank_marketing.csv"
-DATA_URL = "https://raw.githubusercontent.com/dougieboat/Bank-Term-Deposit-Prediction/main/data/bank_marketing.csv"
+DATA_URL = "https://raw.githubusercontent.com/dougieboat/Bank-Fixed-Deposit-Prediction/main/data/bank_marketing.csv"
 SETTINGS_PATH = ROOT / "notebooks" / "outputs" / "model_settings.json"
 RESULTS_PATH = ROOT / "notebooks" / "outputs" / "results.json"
 HOLDOUT_PATH = ROOT / "notebooks" / "outputs" / "holdout_scores.csv"
-MODEL_PATH = ROOT / "model" / "bank_term_deposit_model.joblib"
+MODEL_PATH = ROOT / "model" / "bank_fixed_deposit_model.joblib"
 METADATA_PATH = ROOT / "model" / "model_metadata.json"
 SAMPLE_PATH = ROOT / "data" / "sample_call_list.csv"
 
