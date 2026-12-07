@@ -24,19 +24,17 @@ The project covers the full workflow:
 - a look at missing values and why they are missing;
 - analysis of what goes with subscribing (job, age, money and loans, the contact channel, the number of calls and earlier campaigns);
 - leakage and calendar checks, so the model only uses what is known before the call;
-- six models (Logistic Regression, Random Forest, HistGradientBoosting, XGBoost, LightGBM and CatBoost), each with four ways of handling the rare yes answers, compared with grouped and stratified cross-validation;
-- tuning, calibration, call-budget cut-offs, a final holdout test and an out-of-time stress test;
+- a simple model (Naive Bayes) against a stronger one (XGBoost), compared with grouped and stratified cross-validation;
+- tuning, a calibration check, calling rules, a final holdout test and an out-of-time check;
 - a Streamlit app built on the one saved pipeline.
 
 ### Objectives
 
-| # | Objective |
-|---|---|
-| O1 | Find the client groups with the highest and lowest subscription rates |
-| O2 | Measure how money and personal details (balance, loans, job, age, education) relate to subscribing |
-| O3 | Measure how the contact channel, the number of calls and earlier campaigns relate to subscribing |
-| O4 | Build and test a model that predicts the chance of subscribing before the call |
-| O5 | Compare models on how many subscribers they find within a fixed call budget |
+1. Find the client groups most and least likely to take a fixed deposit.
+2. See how money matters, such as the account balance and loans, relate to saying yes.
+3. See how the way the bank calls (the channel, the number of calls and earlier campaigns) relates to saying yes.
+4. Build a model that gives each client a chance of saying yes, using only what is known before the call, and test it fairly on clients it has never seen.
+5. Turn those chances into a simple calling rule that finds the most subscribers for a given number of calls.
 
 ## Live Streamlit App
 
@@ -44,11 +42,11 @@ The project covers the full workflow:
 
 No installation needed: open the link in any browser, on a computer or a phone.
 
-- **Check a Client:** enter one client's details to get the chance of subscribing, a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.
-- **Rank a Call List:** upload a CSV with the original column names (or try the 300-client sample) to get the list sorted by chance, the subscriptions to expect and a download of the ranked list. The file is checked first and any problems are explained.
-- **Calling rule** (sidebar): a call budget of 10%, 20% or 30% of the list, the break-even value of a subscription, or a custom cut-off.
-- **Model Performance** and **About and Glossary** tabs explain the results and the terms.
-- **Theme:** Light, Dark or System (System follows your phone, computer or browser setting).
+- **Check a client:** enter one client's details and the chance of subscribing updates as you type, with a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.
+- **Rank a call list:** upload a CSV with the original column names (or try the 300-client sample) to get the list sorted by chance, the subscriptions to expect and a download of the ranked list. The file is checked first and any problems are explained.
+- **Who to call** (side panel): a set number of calls, call whenever a call pays for itself, or your own minimum chance. The app explains the rule in a sentence.
+- **How good is the model?** and **About** tabs explain the results and the terms.
+- **Theme:** Light, System or Dark from the icons at the top right (System follows your phone, computer or browser setting).
 
 ## Summary of Key Findings
 
@@ -61,18 +59,18 @@ No installation needed: open the link in any browser, on a computer or a phone.
 
 ## Chosen Model & Metrics
 
-**XGBoost**, no rebalancing, tuned (400 trees, depth 5, learning rate 0.02). Its raw chances were already accurate, so no calibration step was added. Results on 9,042 holdout clients that the model never saw (no identical twin in training either):
+**XGBoost**, no rebalancing, tuned (200 trees, 6 levels deep, 60% of the columns per tree). Its raw chances were already accurate, so no calibration step was added. Results on 9,042 holdout clients that the model never saw (no identical twin in training either):
 
 | Measure | Result | What it means |
 |---|---|---|
-| PR-AUC | 0.388 | Ranking quality on the rare subscribers; random calling would score 0.117 |
-| ROC-AUC | 0.754 | Picks the subscriber over the non-subscriber about 75% of the time |
+| PR-AUC | 0.391 | Ranking quality on the rare subscribers; random calling would score 0.117 |
+| ROC-AUC | 0.753 | Picks the subscriber over the non-subscriber about 75% of the time |
 | Top 20% of the list | 53% of subscribers | Calling a fifth of the list, best scores first, reaches over half the subscribers |
 | Top 30% of the list | 64% of subscribers | Random calling would reach 30% |
-| Expected vs actual subscribers | 1,074 vs 1,058 | Inside the 95% range of 1,019 to 1,129 |
-| Brier score | 0.088 | Average squared gap between the predicted chance and what happened |
+| Expected vs actual subscribers | 1,072 vs 1,058 | Inside the 95% range of 1,017 to 1,126 |
+| Brier score | 0.087 | Average squared gap between the predicted chance and what happened |
 
-The six model types finished close together (cross-validated PR-AUC 0.371 to 0.404 before tuning), and SMOTE and SMOTEENN never beat plain training or class weights.
+In cross-validation XGBoost scored a PR-AUC of 0.402 against 0.320 for Naive Bayes, and tuning took it to 0.410.
 
 ## Project Deliverables
 
