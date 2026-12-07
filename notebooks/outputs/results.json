@@ -20,232 +20,33 @@
     "holdout_rate": 0.11700951117009512,
     "twin_clients": 552
   },
-  "calendar_check": {
-    "with month and day": {
-      "random CV PR-AUC": 0.4521,
-      "out-of-time PR-AUC": 0.4681,
-      "out-of-time ROC-AUC": 0.7175
-    },
-    "with month only": {
-      "random CV PR-AUC": 0.4322,
-      "out-of-time PR-AUC": 0.4492,
-      "out-of-time ROC-AUC": 0.7
-    },
-    "without month and day (chosen)": {
-      "random CV PR-AUC": 0.3938,
-      "out-of-time PR-AUC": 0.4601,
-      "out-of-time ROC-AUC": 0.6944
-    }
-  },
   "model_comparison": [
     {
-      "model": "HistGradientBoosting",
-      "strategy": "class weights",
-      "PR-AUC": 0.4036,
-      "PR-AUC SD": 0.0232,
-      "ROC-AUC": 0.7624,
-      "seconds": 28.3812
+      "model": "Naive Bayes",
+      "PR-AUC": 0.3202,
+      "PR-AUC SD": 0.0253,
+      "ROC-AUC": 0.7179
     },
     {
       "model": "XGBoost",
-      "strategy": "none",
       "PR-AUC": 0.4024,
       "PR-AUC SD": 0.0202,
-      "ROC-AUC": 0.7611,
-      "seconds": 27.124
-    },
-    {
-      "model": "Random Forest",
-      "strategy": "none",
-      "PR-AUC": 0.4012,
-      "PR-AUC SD": 0.0233,
-      "ROC-AUC": 0.7588,
-      "seconds": 59.3772
-    },
-    {
-      "model": "HistGradientBoosting",
-      "strategy": "none",
-      "PR-AUC": 0.4008,
-      "PR-AUC SD": 0.0199,
-      "ROC-AUC": 0.7613,
-      "seconds": 21.9394
-    },
-    {
-      "model": "XGBoost",
-      "strategy": "class weights",
-      "PR-AUC": 0.4004,
-      "PR-AUC SD": 0.0216,
-      "ROC-AUC": 0.7585,
-      "seconds": 25.2324
-    },
-    {
-      "model": "Random Forest",
-      "strategy": "class weights",
-      "PR-AUC": 0.3975,
-      "PR-AUC SD": 0.0252,
-      "ROC-AUC": 0.7601,
-      "seconds": 43.2908
-    },
-    {
-      "model": "LightGBM",
-      "strategy": "class weights",
-      "PR-AUC": 0.3954,
-      "PR-AUC SD": 0.0212,
-      "ROC-AUC": 0.7555,
-      "seconds": 24.4251
-    },
-    {
-      "model": "LightGBM",
-      "strategy": "none",
-      "PR-AUC": 0.3942,
-      "PR-AUC SD": 0.0214,
-      "ROC-AUC": 0.7575,
-      "seconds": 23.9484
-    },
-    {
-      "model": "CatBoost",
-      "strategy": "none",
-      "PR-AUC": 0.3934,
-      "PR-AUC SD": 0.0199,
-      "ROC-AUC": 0.7609,
-      "seconds": 44.5075
-    },
-    {
-      "model": "HistGradientBoosting",
-      "strategy": "SMOTEENN",
-      "PR-AUC": 0.391,
-      "PR-AUC SD": 0.0289,
-      "ROC-AUC": 0.7579,
-      "seconds": 61.9663
-    },
-    {
-      "model": "CatBoost",
-      "strategy": "class weights",
-      "PR-AUC": 0.3907,
-      "PR-AUC SD": 0.0225,
-      "ROC-AUC": 0.7506,
-      "seconds": 41.6386
-    },
-    {
-      "model": "XGBoost",
-      "strategy": "SMOTEENN",
-      "PR-AUC": 0.3897,
-      "PR-AUC SD": 0.0294,
-      "ROC-AUC": 0.7598,
-      "seconds": 77.4377
-    },
-    {
-      "model": "LightGBM",
-      "strategy": "SMOTEENN",
-      "PR-AUC": 0.3868,
-      "PR-AUC SD": 0.0235,
-      "ROC-AUC": 0.7585,
-      "seconds": 75.9698
-    },
-    {
-      "model": "CatBoost",
-      "strategy": "SMOTEENN",
-      "PR-AUC": 0.3824,
-      "PR-AUC SD": 0.0242,
-      "ROC-AUC": 0.7567,
-      "seconds": 113.4996
-    },
-    {
-      "model": "Random Forest",
-      "strategy": "SMOTEENN",
-      "PR-AUC": 0.3797,
-      "PR-AUC SD": 0.0256,
-      "ROC-AUC": 0.7554,
-      "seconds": 99.0326
-    },
-    {
-      "model": "LightGBM",
-      "strategy": "SMOTE",
-      "PR-AUC": 0.377,
-      "PR-AUC SD": 0.0255,
-      "ROC-AUC": 0.7474,
-      "seconds": 36.025
-    },
-    {
-      "model": "HistGradientBoosting",
-      "strategy": "SMOTE",
-      "PR-AUC": 0.3754,
-      "PR-AUC SD": 0.0249,
-      "ROC-AUC": 0.7448,
-      "seconds": 25.8326
-    },
-    {
-      "model": "CatBoost",
-      "strategy": "SMOTE",
-      "PR-AUC": 0.3736,
-      "PR-AUC SD": 0.0229,
-      "ROC-AUC": 0.749,
-      "seconds": 60.7524
-    },
-    {
-      "model": "XGBoost",
-      "strategy": "SMOTE",
-      "PR-AUC": 0.3723,
-      "PR-AUC SD": 0.0272,
-      "ROC-AUC": 0.7452,
-      "seconds": 34.278
-    },
-    {
-      "model": "Logistic Regression",
-      "strategy": "none",
-      "PR-AUC": 0.3709,
-      "PR-AUC SD": 0.0286,
-      "ROC-AUC": 0.749,
-      "seconds": 25.2656
-    },
-    {
-      "model": "Logistic Regression",
-      "strategy": "class weights",
-      "PR-AUC": 0.3685,
-      "PR-AUC SD": 0.0277,
-      "ROC-AUC": 0.7489,
-      "seconds": 21.3268
-    },
-    {
-      "model": "Random Forest",
-      "strategy": "SMOTE",
-      "PR-AUC": 0.3685,
-      "PR-AUC SD": 0.0237,
-      "ROC-AUC": 0.7448,
-      "seconds": 79.0337
-    },
-    {
-      "model": "Logistic Regression",
-      "strategy": "SMOTE",
-      "PR-AUC": 0.3676,
-      "PR-AUC SD": 0.0311,
-      "ROC-AUC": 0.7458,
-      "seconds": 14.8828
-    },
-    {
-      "model": "Logistic Regression",
-      "strategy": "SMOTEENN",
-      "PR-AUC": 0.3657,
-      "PR-AUC SD": 0.0267,
-      "ROC-AUC": 0.7476,
-      "seconds": 48.8918
+      "ROC-AUC": 0.7611
     }
   ],
+  "strategies": {
+    "Naive Bayes": "none",
+    "XGBoost": "none"
+  },
   "tuning": {
-    "HistGradientBoosting": {
-      "strategy": "class weights",
-      "default_pr_auc": 0.4036,
-      "tuned_pr_auc": 0.4036
-    },
-    "XGBoost": {
-      "strategy": "none",
-      "default_pr_auc": 0.4024,
-      "tuned_pr_auc": 0.4083
-    },
-    "Random Forest": {
-      "strategy": "none",
-      "default_pr_auc": 0.4012,
-      "tuned_pr_auc": 0.4045
+    "model": "XGBoost",
+    "default_pr_auc": 0.4024,
+    "tuned_pr_auc": 0.4101,
+    "params": {
+      "colsample_bytree": 0.6,
+      "max_depth": 6,
+      "n_estimators": 200,
+      "reg_lambda": 3
     }
   },
   "final_model": {
@@ -253,413 +54,280 @@
     "strategy": "none",
     "calibration": "uncalibrated"
   },
-  "calibration_table": {
-    "uncalibrated": {
-      "Brier score": 0.086,
-      "log loss": 0.3007,
-      "ECE": 0.0045,
-      "average predicted": 0.1168,
-      "actual rate": 0.117,
-      "PR-AUC": 0.4058,
-      "distinct scores": 32348.0
-    },
-    "sigmoid": {
-      "Brier score": 0.0869,
-      "log loss": 0.3049,
-      "ECE": 0.0176,
-      "average predicted": 0.1172,
-      "actual rate": 0.117,
-      "PR-AUC": 0.4057,
-      "distinct scores": 28319.0
-    },
-    "isotonic": {
-      "Brier score": 0.086,
-      "log loss": 0.3025,
-      "ECE": 0.0023,
-      "average predicted": 0.117,
-      "actual rate": 0.117,
-      "PR-AUC": 0.4035,
-      "distinct scores": 6151.0
-    }
+  "calibration": {
+    "average predicted": 0.11673352122306824,
+    "actual rate": 0.11697862810694241,
+    "Brier score": 0.08601345866918564
   },
   "train_operating": {
     "Top 10% of the list": {
-      "cut-off": 0.237,
+      "cut-off": 0.2352,
       "share called": 0.1,
-      "precision": 0.4548,
-      "recall (capture)": 0.3888,
-      "F1": 0.4192,
-      "lift": 3.8879,
-      "value per 1,000 clients": 354.8066
+      "precision": 0.4565,
+      "recall (capture)": 0.3902,
+      "lift": 3.902
     },
     "Top 20% of the list": {
-      "cut-off": 0.1467,
+      "cut-off": 0.1475,
       "share called": 0.2,
-      "precision": 0.3211,
-      "recall (capture)": 0.549,
-      "F1": 0.4052,
-      "lift": 2.7451,
-      "value per 1,000 clients": 442.2572
+      "precision": 0.32,
+      "recall (capture)": 0.5472,
+      "lift": 2.7357
     },
     "Top 30% of the list": {
-      "cut-off": 0.1102,
+      "cut-off": 0.1115,
       "share called": 0.3,
-      "precision": 0.2519,
-      "recall (capture)": 0.6459,
-      "F1": 0.3624,
-      "lift": 2.1531,
-      "value per 1,000 clients": 455.6112
+      "precision": 0.2516,
+      "recall (capture)": 0.6452,
+      "lift": 2.1507
     },
-    "Best F1": {
-      "cut-off": 0.2002,
-      "share called": 0.1279,
-      "precision": 0.4065,
-      "recall (capture)": 0.4446,
-      "F1": 0.4247,
-      "lift": 3.4752,
-      "value per 1,000 clients": 392.1314
-    },
-    "Best value (1 subscription = 10 calls)": {
-      "cut-off": 0.101,
-      "share called": 0.3411,
-      "precision": 0.2344,
-      "recall (capture)": 0.6835,
-      "F1": 0.3491,
-      "lift": 2.0039,
-      "value per 1,000 clients": 458.4865
+    "Break-even (deposit worth 10 calls)": {
+      "cut-off": 0.1,
+      "share called": 0.3518,
+      "precision": 0.229,
+      "recall (capture)": 0.6887,
+      "lift": 1.9575
     },
     "Default 0.5": {
       "cut-off": 0.5,
-      "share called": 0.0324,
-      "precision": 0.6493,
-      "recall (capture)": 0.1799,
-      "F1": 0.2817,
-      "lift": 5.5507,
-      "value per 1,000 clients": 177.9977
+      "share called": 0.0327,
+      "precision": 0.6475,
+      "recall (capture)": 0.181,
+      "lift": 5.5353
     }
   },
   "holdout": {
-    "PR-AUC": 0.3879,
-    "ROC-AUC": 0.7544,
-    "Brier score": 0.0876,
-    "average predicted": 0.1188,
+    "PR-AUC": 0.391,
+    "ROC-AUC": 0.753,
+    "Brier score": 0.0874,
+    "average predicted": 0.1185,
     "actual rate": 0.117
   },
   "holdout_operating": {
     "Top 10% of the list": {
-      "cut-off": 0.237,
-      "share called": 0.1077,
-      "precision": 0.4148,
-      "recall (capture)": 0.3819,
-      "F1": 0.3976,
-      "lift": 3.5449,
-      "value per 1,000 clients": 339.0843
+      "cut-off": 0.2352,
+      "share called": 0.1066,
+      "precision": 0.4201,
+      "recall (capture)": 0.3828,
+      "lift": 3.5905
     },
     "Top 20% of the list": {
-      "cut-off": 0.1467,
-      "share called": 0.2016,
-      "precision": 0.3088,
-      "recall (capture)": 0.5321,
-      "F1": 0.3908,
-      "lift": 2.6394,
-      "value per 1,000 clients": 421.0352
+      "cut-off": 0.1475,
+      "share called": 0.2019,
+      "precision": 0.3105,
+      "recall (capture)": 0.5359,
+      "lift": 2.6538
     },
     "Top 30% of the list": {
-      "cut-off": 0.1102,
-      "share called": 0.3008,
-      "precision": 0.2496,
-      "recall (capture)": 0.6418,
-      "F1": 0.3594,
-      "lift": 2.1334,
-      "value per 1,000 clients": 450.1217
+      "cut-off": 0.1115,
+      "share called": 0.2973,
+      "precision": 0.2533,
+      "recall (capture)": 0.6437,
+      "lift": 2.1652
     },
-    "Best F1": {
-      "cut-off": 0.2002,
-      "share called": 0.1333,
-      "precision": 0.3817,
-      "recall (capture)": 0.4348,
-      "F1": 0.4065,
-      "lift": 3.2625,
-      "value per 1,000 clients": 375.47
-    },
-    "Best value (1 subscription = 10 calls)": {
-      "cut-off": 0.101,
-      "share called": 0.3434,
-      "precision": 0.2306,
-      "recall (capture)": 0.6767,
-      "F1": 0.344,
-      "lift": 1.9707,
-      "value per 1,000 clients": 448.4627
+    "Break-even (deposit worth 10 calls)": {
+      "cut-off": 0.1,
+      "share called": 0.3518,
+      "precision": 0.227,
+      "recall (capture)": 0.6824,
+      "lift": 1.9398
     },
     "Default 0.5": {
       "cut-off": 0.5,
-      "share called": 0.0324,
-      "precision": 0.6485,
-      "recall (capture)": 0.1796,
-      "F1": 0.2813,
-      "lift": 5.542,
-      "value per 1,000 clients": 177.7262
+      "share called": 0.0319,
+      "precision": 0.6493,
+      "recall (capture)": 0.1767,
+      "lift": 5.5492
     }
   },
   "lift_table": [
     {
       "decile": 1,
       "clients": 905,
-      "subscribers": 385,
-      "actual_rate": 0.4254,
-      "predicted_rate": 0.45840001106262207,
-      "lift": 3.6357,
-      "cumulative capture": 0.3639
+      "subscribers": 389,
+      "actual_rate": 0.4298,
+      "predicted_rate": 0.45680001378059387,
+      "lift": 3.6735,
+      "cumulative capture": 0.3677
     },
     {
       "decile": 2,
       "clients": 904,
-      "subscribers": 174,
-      "actual_rate": 0.1925,
-      "predicted_rate": 0.1882999986410141,
-      "lift": 1.645,
-      "cumulative capture": 0.5284
+      "subscribers": 176,
+      "actual_rate": 0.1947,
+      "predicted_rate": 0.18860000371932983,
+      "lift": 1.6639,
+      "cumulative capture": 0.534
     },
     {
       "decile": 3,
       "clients": 904,
-      "subscribers": 120,
-      "actual_rate": 0.1327,
-      "predicted_rate": 0.125900000333786,
-      "lift": 1.1345,
-      "cumulative capture": 0.6418
+      "subscribers": 116,
+      "actual_rate": 0.1283,
+      "predicted_rate": 0.1265999972820282,
+      "lift": 1.0967,
+      "cumulative capture": 0.6437
     },
     {
       "decile": 4,
       "clients": 904,
-      "subscribers": 81,
-      "actual_rate": 0.0896,
-      "predicted_rate": 0.10000000149011612,
-      "lift": 0.7658,
-      "cumulative capture": 0.7183
+      "subscribers": 72,
+      "actual_rate": 0.0796,
+      "predicted_rate": 0.1005999967455864,
+      "lift": 0.6807,
+      "cumulative capture": 0.7117
     },
     {
       "decile": 5,
       "clients": 904,
-      "subscribers": 68,
-      "actual_rate": 0.0752,
-      "predicted_rate": 0.08269999921321869,
-      "lift": 0.6429,
-      "cumulative capture": 0.7826
+      "subscribers": 67,
+      "actual_rate": 0.0741,
+      "predicted_rate": 0.08259999752044678,
+      "lift": 0.6334,
+      "cumulative capture": 0.775
     },
     {
       "decile": 6,
       "clients": 904,
-      "subscribers": 68,
-      "actual_rate": 0.0752,
-      "predicted_rate": 0.06930000334978104,
-      "lift": 0.6429,
-      "cumulative capture": 0.8469
+      "subscribers": 73,
+      "actual_rate": 0.0808,
+      "predicted_rate": 0.06859999895095825,
+      "lift": 0.6901,
+      "cumulative capture": 0.844
     },
     {
       "decile": 7,
       "clients": 904,
-      "subscribers": 44,
-      "actual_rate": 0.0487,
-      "predicted_rate": 0.0575999990105629,
-      "lift": 0.416,
-      "cumulative capture": 0.8885
+      "subscribers": 49,
+      "actual_rate": 0.0542,
+      "predicted_rate": 0.05649999901652336,
+      "lift": 0.4632,
+      "cumulative capture": 0.8904
     },
     {
       "decile": 8,
       "clients": 904,
       "subscribers": 53,
       "actual_rate": 0.0586,
-      "predicted_rate": 0.045899998396635056,
+      "predicted_rate": 0.04520000144839287,
       "lift": 0.5011,
-      "cumulative capture": 0.9386
+      "cumulative capture": 0.9405
     },
     {
       "decile": 9,
       "clients": 904,
-      "subscribers": 38,
-      "actual_rate": 0.042,
-      "predicted_rate": 0.03530000150203705,
-      "lift": 0.3592,
-      "cumulative capture": 0.9745
+      "subscribers": 33,
+      "actual_rate": 0.0365,
+      "predicted_rate": 0.03519999980926514,
+      "lift": 0.312,
+      "cumulative capture": 0.9716
     },
     {
       "decile": 10,
       "clients": 905,
-      "subscribers": 27,
-      "actual_rate": 0.0298,
-      "predicted_rate": 0.02419999986886978,
-      "lift": 0.255,
+      "subscribers": 30,
+      "actual_rate": 0.0331,
+      "predicted_rate": 0.02410000003874302,
+      "lift": 0.2833,
       "cumulative capture": 1.0
     }
   ],
   "forecast": [
     {
       "group": "all clients: all",
-      "clients": 9042,
-      "actual": 1058,
-      "expected": 1074.0,
-      "low (95%)": 1019.2000122070312,
-      "high (95%)": 1128.9000244140625,
-      "inside range": true
-    },
-    {
-      "group": "prior_outcome: failure",
-      "clients": 993,
-      "actual": 106,
-      "expected": 133.1999969482422,
-      "low (95%)": 113.5,
-      "high (95%)": 152.89999389648438,
-      "inside range": false
-    },
-    {
-      "group": "prior_outcome: not contacted",
-      "clients": 7353,
-      "actual": 690,
-      "expected": 681.5999755859375,
-      "low (95%)": 634.7000122070312,
-      "high (95%)": 728.5999755859375,
-      "inside range": true
-    },
-    {
-      "group": "prior_outcome: other",
-      "clients": 393,
-      "actual": 62,
-      "expected": 64.80000305175781,
-      "low (95%)": 51.5,
-      "high (95%)": 78.0999984741211,
-      "inside range": true
-    },
-    {
-      "group": "prior_outcome: success",
-      "clients": 303,
-      "actual": 200,
-      "expected": 194.39999389648438,
-      "low (95%)": 179.0,
-      "high (95%)": 209.89999389648438,
-      "inside range": true
-    },
-    {
-      "group": "contact_type: cellular",
-      "clients": 5934,
-      "actual": 872,
-      "expected": 889.4000244140625,
-      "low (95%)": 840.2999877929688,
-      "high (95%)": 938.5,
-      "inside range": true
-    },
-    {
-      "group": "contact_type: not recorded",
-      "clients": 2509,
-      "actual": 111,
-      "expected": 101.19999694824219,
-      "low (95%)": 82.0,
-      "high (95%)": 120.30000305175781,
-      "inside range": true
-    },
-    {
-      "group": "contact_type: telephone",
-      "clients": 599,
-      "actual": 75,
-      "expected": 83.5,
-      "low (95%)": 68.30000305175781,
-      "high (95%)": 98.5999984741211,
-      "inside range": true
-    },
-    {
-      "group": "housing_loan: no",
-      "clients": 4048,
-      "actual": 663,
-      "expected": 687.7000122070312,
-      "low (95%)": 645.5999755859375,
-      "high (95%)": 729.7999877929688,
-      "inside range": true
-    },
-    {
-      "group": "housing_loan: yes",
-      "clients": 4994,
-      "actual": 395,
-      "expected": 386.29998779296875,
-      "low (95%)": 351.20001220703125,
-      "high (95%)": 421.5,
+      "clients": 9042.0,
+      "actual": 1058.0,
+      "expected": 1071.5,
+      "low (95%)": 1016.7,
+      "high (95%)": 1126.3,
       "inside range": true
     }
   ],
   "out_of_time": {
     "clients tested": 8731.0,
     "actual rate": 0.2765,
-    "average predicted": 0.156,
-    "PR-AUC": 0.4846,
+    "average predicted": 0.1536,
+    "PR-AUC": 0.4808,
     "PR-AUC of random calling": 0.2765,
-    "ROC-AUC": 0.7183,
-    "capture in top 20%": 0.3587,
-    "rate in top 20%": 0.4957
+    "ROC-AUC": 0.7157,
+    "capture in top 20%": 0.3679,
+    "rate in top 20%": 0.5083
+  },
+  "calendar_check": {
+    "without month and day": {
+      "PR-AUC": 0.4808124291298963,
+      "ROC-AUC": 0.7157166476121626
+    },
+    "with month and day": {
+      "PR-AUC": 0.46328962221747594,
+      "ROC-AUC": 0.7247467053763604
+    }
   },
   "importance": [
     {
       "column": "poutcome",
-      "PR-AUC drop": 0.0814,
-      "SD": 0.0016
+      "PR-AUC drop": 0.0786,
+      "SD": 0.0009
     },
     {
       "column": "previous",
-      "PR-AUC drop": 0.0598,
-      "SD": 0.0049
+      "PR-AUC drop": 0.0692,
+      "SD": 0.005
     },
     {
       "column": "contact",
-      "PR-AUC drop": 0.0335,
-      "SD": 0.0029
+      "PR-AUC drop": 0.0378,
+      "SD": 0.0034
     },
     {
       "column": "age",
-      "PR-AUC drop": 0.0298,
-      "SD": 0.0048
+      "PR-AUC drop": 0.0285,
+      "SD": 0.0055
     },
     {
       "column": "housing",
-      "PR-AUC drop": 0.0219,
-      "SD": 0.0025
+      "PR-AUC drop": 0.0249,
+      "SD": 0.0031
     },
     {
       "column": "pdays",
-      "PR-AUC drop": 0.0209,
-      "SD": 0.0033
+      "PR-AUC drop": 0.0186,
+      "SD": 0.0029
     },
     {
       "column": "campaign",
-      "PR-AUC drop": 0.014,
-      "SD": 0.0044
+      "PR-AUC drop": 0.0164,
+      "SD": 0.0037
     },
     {
       "column": "balance",
-      "PR-AUC drop": 0.013,
-      "SD": 0.0024
+      "PR-AUC drop": 0.0152,
+      "SD": 0.003
     },
     {
       "column": "loan",
-      "PR-AUC drop": 0.0065,
-      "SD": 0.001
-    },
-    {
-      "column": "marital",
-      "PR-AUC drop": 0.0029,
-      "SD": 0.0011
+      "PR-AUC drop": 0.0076,
+      "SD": 0.0012
     },
     {
       "column": "education",
-      "PR-AUC drop": 0.0024,
-      "SD": 0.0011
+      "PR-AUC drop": 0.0036,
+      "SD": 0.0013
+    },
+    {
+      "column": "marital",
+      "PR-AUC drop": 0.0034,
+      "SD": 0.0014
     },
     {
       "column": "job",
-      "PR-AUC drop": 0.0003,
-      "SD": 0.0014
+      "PR-AUC drop": 0.0019,
+      "SD": 0.0019
     },
     {
       "column": "default",
       "PR-AUC drop": 0.0,
-      "SD": 0.0
+      "SD": 0.0001
     }
   ]
 }
