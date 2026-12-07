@@ -1,8 +1,17 @@
-# Bank Term Deposit Prediction
+# Bank Fixed Deposit Prediction
 
-**Live app:** https://bank-term-deposit-app.streamlit.app
+Which clients should a bank call first when it markets a fixed deposit? This project uses the Bank Marketing data from the University of California, Irvine (UCI) Machine Learning Repository (45,211 calls from a Portuguese bank, May 2008 to November 2010) to find out who subscribes, and builds a model that scores each client **before** the call, so the call centre can start with the most promising clients.
 
-Which clients should a bank call first when it markets a term deposit? This project uses the Bank Marketing data from the University of California, Irvine (UCI) Machine Learning Repository (45,211 calls from a Portuguese bank, May 2008 to November 2010) to find out who subscribes, and builds a model that scores each client **before** the call, so the call centre can start with the most promising clients.
+A fixed deposit is money a client locks away with the bank for a set period at an agreed interest rate. In Portugal, where this data comes from, the UK and Australia it is commonly known as a term deposit or fixed-term deposit; in the USA it is commonly known as a time deposit or certificate of deposit (CD). The original dataset says "term deposit".
+
+## Data Source
+
+Moro, S., Rita, P. and Cortez, P. (2014). *Bank Marketing* [Dataset]. University of California, Irvine (UCI) Machine Learning Repository. https://doi.org/10.24432/C5K306. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- Dataset page: https://archive.ics.uci.edu/dataset/222/bank+marketing
+- Paper: Moro, S., Cortez, P. and Rita, P. (2014). A data-driven approach to predict the success of bank telemarketing. *Decision Support Systems*, 62, 22-31. https://doi.org/10.1016/j.dss.2014.03.001
+
+The notebook loads the data with the `ucimlrepo` package (`fetch_ucirepo(id=222)`). A comma-separated copy is kept in [data/bank_marketing.csv](data/bank_marketing.csv), and the notebook falls back to it if the UCI server cannot be reached. (The original `bank-full.csv` from UCI uses semicolons, so it opens in one column in Excel; `ucimlrepo` splits it correctly.) See [data/README.md](data/README.md) for the columns.
 
 ## About the Project
 
@@ -31,22 +40,17 @@ The project covers the full workflow:
 
 ## Live Streamlit App
 
-https://bank-term-deposit-app.streamlit.app
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://bank-fixed-deposit-predictor.streamlit.app)
+
+**[bank-fixed-deposit-predictor.streamlit.app](https://bank-fixed-deposit-predictor.streamlit.app)**
+
+No installation needed: open the link in any browser, on a computer or a phone.
 
 - **Check a Client:** enter one client's details to get the chance of subscribing, a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.
 - **Rank a Call List:** upload a CSV with the original column names (or try the 300-client sample) to get the list sorted by chance, the subscriptions to expect and a download of the ranked list. The file is checked first and any problems are explained.
 - **Calling rule** (sidebar): a call budget of 10%, 20% or 30% of the list, the break-even value of a subscription, or a custom cut-off.
 - **Model Performance** and **About and Glossary** tabs explain the results and the terms.
 - **Theme:** Light, Dark or System (System follows your phone, computer or browser setting).
-
-## Data Source
-
-Moro, S., Rita, P. and Cortez, P. (2014). *Bank Marketing* [Dataset]. University of California, Irvine (UCI) Machine Learning Repository. https://doi.org/10.24432/C5K306. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-- Dataset page: https://archive.ics.uci.edu/dataset/222/bank+marketing
-- Paper: Moro, S., Cortez, P. and Rita, P. (2014). A data-driven approach to predict the success of bank telemarketing. *Decision Support Systems*, 62, 22-31. https://doi.org/10.1016/j.dss.2014.03.001
-
-The data was downloaded with the `ucimlrepo` package (`fetch_ucirepo(id=222)`), and a copy is kept in [data/bank_marketing.csv](data/bank_marketing.csv). The notebook loads it from this repository's GitHub raw link. See [data/README.md](data/README.md) for the columns.
 
 ## Summary of Key Findings
 
@@ -76,10 +80,10 @@ The six model types finished close together (cross-validated PR-AUC 0.371 to 0.4
 
 | Deliverable | Where |
 |---|---|
-| Executed notebook (analysis, modelling and checks) | [notebooks/bank_term_deposit_prediction.ipynb](notebooks/bank_term_deposit_prediction.ipynb) |
-| Detailed report (PDF) | [docs/Bank_Term_Deposit_Report.pdf](docs/Bank_Term_Deposit_Report.pdf) |
-| Slide deck | [presentation/Bank_Term_Deposit_Prediction.pptx](presentation/Bank_Term_Deposit_Prediction.pptx) |
-| Live app | https://bank-term-deposit-app.streamlit.app |
+| Executed notebook (analysis, modelling and checks) | [notebooks/bank_fixed_deposit_prediction.ipynb](notebooks/bank_fixed_deposit_prediction.ipynb) |
+| Detailed report (PDF) | [docs/Bank_Fixed_Deposit_Report.pdf](docs/Bank_Fixed_Deposit_Report.pdf) |
+| Slide deck | [presentation/Bank_Fixed_Deposit_Prediction.pptx](presentation/Bank_Fixed_Deposit_Prediction.pptx) |
+| Live app | https://bank-fixed-deposit-predictor.streamlit.app |
 | Saved model and metadata | [model/](model/) |
 | Sample call list for the app | [data/sample_call_list.csv](data/sample_call_list.csv) |
 
@@ -98,11 +102,11 @@ tests/          pytest suite
 
 ## How to Run Locally
 
-You need Python 3.12.
+You need Python 3.14.
 
 ```bash
-git clone https://github.com/dougieboat/Bank-Term-Deposit-Prediction.git
-cd Bank-Term-Deposit-Prediction
+git clone https://github.com/dougieboat/Bank-Fixed-Deposit-Prediction.git
+cd Bank-Fixed-Deposit-Prediction
 python -m venv .venv
 .venv\Scripts\activate          # on macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt
