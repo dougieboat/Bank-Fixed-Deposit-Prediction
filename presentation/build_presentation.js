@@ -1,4 +1,4 @@
-// Builds presentation/Bank_Term_Deposit_Prediction.pptx (12 slides).
+// Builds presentation/Bank_Fixed_Deposit_Prediction.pptx (12 slides).
 // Numbers come from notebooks/outputs/results.json (written by the notebook) and
 // model/model_metadata.json (written by src.train); charts from notebooks/figures;
 // objectives, insights and recommendations from presentation/insights.json, which the PDF
@@ -90,7 +90,7 @@ function rateChart(s, rows, x, y, w, h, title, avg) {
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.75, w: 1.2, h: 0.08, fill: { color: ORANGE }, line: { color: ORANGE } });
   s.addText("Who Should the Bank Call First?", { x: M, y: 2.0, w: 12, h: 1.2, fontFace: HEAD, fontSize: 46,
             bold: true, color: WHITE, margin: 0, isTextBox: true });
-  s.addText("Predicting which clients will take a term deposit before the call is made",
+  s.addText("Predicting which clients will take a fixed deposit before the call is made",
             { x: M, y: 3.25, w: 11.5, h: 0.8, fontFace: BODY, fontSize: 24, color: PALE, margin: 0, isTextBox: true });
   s.addText("Bank Marketing data, University of California, Irvine (UCI) | 45,211 calls, 2008 to 2010 | Python and Streamlit",
             { x: M, y: 5.35, w: 11.5, h: 0.5, fontFace: BODY, fontSize: 17, color: PALE, margin: 0, isTextBox: true });
@@ -103,7 +103,7 @@ function rateChart(s, rows, x, y, w, h, title, avg) {
 // 2. Introduction ------------------------------------------------------------------------------
 {
   const s = titled("Introduction: calls are costly, and most say no",
-                   "A Portuguese bank sells term deposits by phone and wants to call the right clients first");
+                   "A Portuguese bank sells fixed deposits by phone and wants to call the right clients first");
   stat(s, M, 1.85, 2.9, fmt(R.data.rows), "calls, May 2008 to Nov 2010");
   stat(s, M + 3.1, 1.85, 2.9, pct(R.data.subscription_rate, 1), "of calls ended in a subscription", ORANGE);
   stat(s, M + 6.2, 1.85, 2.9, "7.5 : 1", "no for every yes: a rare outcome");
@@ -251,5 +251,5 @@ function rateChart(s, rows, x, y, w, h, title, avg) {
             { x: M, y: 6.75, w: 11.5, h: 0.35, fontFace: BODY, fontSize: 11, color: MUTED, margin: 0, isTextBox: true });
 }
 
-pres.writeFile({ fileName: path.join(ROOT, "presentation", "Bank_Term_Deposit_Prediction.pptx") })
+pres.writeFile({ fileName: path.join(ROOT, "presentation", "Bank_Fixed_Deposit_Prediction.pptx") })
   .then((f) => console.log("Wrote " + f + " with " + pres.slides.length + " slides"));

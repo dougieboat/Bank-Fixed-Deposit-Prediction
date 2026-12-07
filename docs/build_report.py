@@ -1,4 +1,4 @@
-"""Builds docs/Bank_Term_Deposit_Report.pdf, the detailed project write-up.
+"""Builds docs/Bank_Fixed_Deposit_Report.pdf, the detailed project write-up.
 
 Numbers come from notebooks/outputs/results.json (written by the notebook) and
 model/model_metadata.json (written by src.train), charts from notebooks/figures, and the
@@ -21,7 +21,7 @@ from reportlab.platypus import (CondPageBreak, Image, KeepTogether, PageBreak, P
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "notebooks" / "figures"
-OUT = ROOT / "docs" / "Bank_Term_Deposit_Report.pdf"
+OUT = ROOT / "docs" / "Bank_Fixed_Deposit_Report.pdf"
 R = json.loads((ROOT / "notebooks" / "outputs" / "results.json").read_text())
 M = json.loads((ROOT / "model" / "model_metadata.json").read_text())
 N = json.loads((ROOT / "presentation" / "insights.json").read_text())
@@ -115,7 +115,7 @@ def on_page(canvas, doc):
     canvas.saveState()
     canvas.setFont("Helvetica", 8.5)
     canvas.setFillColor(GREY)
-    canvas.drawString(MARGIN, 1.2 * cm, "Bank term deposit prediction: who to call first")
+    canvas.drawString(MARGIN, 1.2 * cm, "Bank fixed deposit prediction: who to call first")
     canvas.drawRightString(PAGE_W - MARGIN, 1.2 * cm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -149,7 +149,7 @@ SOURCE = ('Moro, S., Rita, P. and Cortez, P. (2014). <i>Bank Marketing</i> [Data
 # ---------------------------------------------------------------------------
 story += [Spacer(1, 5.2 * cm),
           Paragraph("Who Should the Bank Call First?", S["title"]), Spacer(1, 6),
-          Paragraph("Predicting which clients will take a term deposit before the call is made, so a fixed call "
+          Paragraph("Predicting which clients will take a fixed deposit before the call is made, so a fixed call "
                     "budget brings in more subscriptions", S["subtitle"]),
           Spacer(1, 6.5 * cm),
           Paragraph("Detailed project report", S["subtitle"]),
@@ -193,7 +193,7 @@ table([["Item", "Detail"],
        ["Dataset", "Bank Marketing, University of California, Irvine (UCI) Machine Learning Repository (dataset 222), full version (bank-full)"],
        ["Rows", f"{data['rows']:,} phone calls, one per client, in date order from May 2008 to November 2010"],
        ["Columns", "16 inputs (client details, loans and balance, last contact, earlier campaigns) and the outcome"],
-       ["Outcome", f"Did the client subscribe to a term deposit? {pct(data['subscription_rate'])} did"],
+       ["Outcome", f"Did the client subscribe to a fixed deposit? {pct(data['subscription_rate'])} did"],
        ["How it was loaded", "With the ucimlrepo package (fetch_ucirepo(id=222)); a copy is kept in the repository"],
        ["Source", SOURCE]], [0.22, 0.78])
 p("Only the full version was used. The 10% sample (bank.csv) and the bank-additional files, which have different "

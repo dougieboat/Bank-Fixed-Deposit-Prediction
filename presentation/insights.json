@@ -1,14 +1,14 @@
 {
   "headline": "Using only what the bank knows before it calls, the model puts 53% of the subscribers in the top 20% of a call list, and its expected total (1,074) was close to what really happened (1,058).",
   "summary": [
-    "A Portuguese bank sold term deposits by phone between May 2008 and November 2010. Of 45,211 calls, only 11.7% ended in a subscription, so most of the call centre's time went on clients who said no. This project looks at who says yes, and builds a model that scores each client before the call so the most promising clients can be called first.",
+    "A Portuguese bank sold fixed deposits by phone between May 2008 and November 2010. Of 45,211 calls, only 11.7% ended in a subscription, so most of the call centre's time went on clients who said no. This project looks at who says yes, and builds a model that scores each client before the call so the most promising clients can be called first.",
     "The strongest signs of a yes are a success in an earlier campaign (64.7% subscribe again), being a student or retired, being 60 or older, and having savings without loans. Repeated calls in the same campaign bring less and less. The subscription rate also changed hugely over time, from 5% in 2008 to 52% in 2010, which shapes how the model should be used.",
     "Six model types were compared with four ways of handling the rare yes answers. XGBoost with no rebalancing was chosen. On 9,042 clients it never saw, it reached a PR-AUC of 0.388 (random calling: 0.117) and a ROC-AUC of 0.754. The model is live as a Streamlit app where a single client can be checked or a whole call list ranked."
   ],
   "introduction": [
-    "Term deposits are a steady source of funds for a bank: the client locks money away for a fixed period at an agreed interest rate. The bank in this dataset sold them through phone campaigns run by its call centre. Every call costs staff time, and in this data fewer than one call in eight ended in a subscription.",
+    "Fixed deposits are a steady source of funds for a bank: the client locks money away for a fixed period at an agreed interest rate. The bank in this dataset sold them through phone campaigns run by its call centre. Every call costs staff time, and in this data fewer than one call in eight ended in a subscription. In Portugal, where this data comes from, the UK and Australia fixed deposits are commonly known as term deposits or fixed-term deposits, and in the USA as time deposits or certificates of deposit (CDs); the original dataset says \"term deposit\".",
     "If the bank can tell before calling which clients are most likely to say yes, it can call them first, reach more subscribers with the same staff, and leave the least likely clients for cheaper channels such as SMS or email. The same scores, added up, also give an expected number of subscriptions for planning.",
-    "This project answers one question: using only what the bank knows before the call, how likely is a client to take a term deposit? It then turns those chances into a ranked call list and packages everything in a web app."
+    "This project answers one question: using only what the bank knows before the call, how likely is a client to take a fixed deposit? It then turns those chances into a ranked call list and packages everything in a web app."
   ],
   "objectives": [
     {
@@ -281,12 +281,12 @@
   ],
   "glossary": [
     [
-      "Term deposit",
-      "Money a client locks away with the bank for a fixed period at an agreed interest rate."
+      "Fixed deposit",
+      "Money a client locks away with the bank for a fixed period at an agreed interest rate. Also called a term deposit or fixed-term deposit (Portugal, the UK and Australia) or a time deposit or certificate of deposit, CD (the USA)."
     ],
     [
       "Subscription rate",
-      "Share of calls that ended with the client taking a term deposit (11.7% overall)."
+      "Share of calls that ended with the client taking a fixed deposit (11.7% overall)."
     ],
     [
       "Leakage",
@@ -375,11 +375,11 @@
   ],
   "deck": {
     "intro_need": "Every call costs staff time, and fewer than one in eight ends in a yes. Calling the right clients first means more deposits from the same team.",
-    "intro_question": "Using only what the bank knows before the call, how likely is this client to take a term deposit?",
+    "intro_question": "Using only what the bank knows before the call, how likely is this client to take a fixed deposit?",
     "terms": [
       [
-        "Term deposit",
-        "Money locked away for a fixed period at an agreed rate."
+        "Fixed deposit",
+        "Money locked away for a set period at an agreed rate. Elsewhere: term deposit or CD."
       ],
       [
         "Subscription rate",
