@@ -103,7 +103,7 @@
     "The model shows patterns, not causes. It cannot say whether calling a client fewer times would make them more likely to subscribe."
   ],
   "app_points": [
-    "Check a client: enter one client's details and the chance of subscribing updates as you type, with a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.",
+    "Check a client: enter one client's details and press Check this client to see the chance of subscribing, with a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.",
     "Rank a call list: upload a CSV file with the original column names (or try the 300-client sample) to get the list sorted by chance, the subscriptions to expect and a download of the ranked list.",
     "Who to call: in the side panel, choose how many calls the team can make, or let the app work out when a call pays for itself, or set the minimum chance yourself. The app explains each rule in a sentence.",
     "How good is the model: the results on unseen clients, the capture chart and what the model relies on.",

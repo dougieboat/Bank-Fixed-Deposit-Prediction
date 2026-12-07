@@ -109,6 +109,12 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 
 .fd-badge {{ display: inline-block; border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 0.85rem;
             color: #fff; background: var(--c); }}
+.fd-empty {{border: 1.5px dashed rgba(127,127,127,.35); border-radius: 18px; padding: 2.6rem 1.6rem;
+            text-align: center; opacity: .9}}
+.fd-empty-icon {{width: 64px; height: 64px; margin: 0 auto .9rem; border-radius: 50%; display: grid;
+                place-items: center; font-size: 1.6rem; font-weight: 800; color: #1F6FB2;
+                background: rgba(31,111,178,.12)}}
+.fd-empty p {{margin: .6rem auto 0; max-width: 24rem; line-height: 1.5; opacity: .8}}
 .fd-verdict {{ border-radius: 14px; padding: 12px 14px; margin-top: 10px; background: rgba(128,128,128,0.08);
               border-left: 5px solid var(--c); font-size: 0.93rem; }}
 .fd-step {{ border-radius: 16px; padding: 16px 18px; background: rgba(128,128,128,0.07); height: 100%; }}
@@ -290,8 +296,7 @@ def reasons(values, p):
         return pd.DataFrame()
     other_p = predict(pd.DataFrame(rows))
     out = pd.DataFrame({"factor": names, "value": [shown[n] for n in names], "effect": (p - other_p) * 100})
-    out = out[out["effect"].abs() >= 0.5]
-    return out.reindex(out["effect"].abs().sort_values(ascending=False).index).head(6)
+    return out.reindex(out["effect"].abs().sort_values(ascending=False).index)
 
 
 model, meta = load_model()
@@ -416,65 +421,87 @@ with tab_single:
                                              format_func=nice)
             else:
                 days_prior, prior_contacts, prior_outcome = None, 0, None
+        check_clicked = st.button("Check this client", type="primary", icon=":material/query_stats:",
+                                  width="stretch")
 
     values = dict(age=age, job=job, marital_status=marital, education=education, credit_default=default,
                   balance=balance, housing_loan=housing, personal_loan=personal, contact_type=contact,
                   campaign=campaign, contacted_before=contacted_before, days_since_prior=days_prior,
                   prior_contacts=prior_contacts, prior_outcome=prior_outcome)
-    p = float(predict(pd.DataFrame([raw_client(values)]))[0])
-    tier = str(tiers(np.array([p]))[0])
-    st.session_state["last_chance"] = p
-    colour = TIERS[tier]
-    call_now = p >= call_cut
+    if check_clicked:
+        st.session_state["checked_client"] = values
+    checked = st.session_state.get("checked_client")
+    showing = checked == values          # any change after a check hides the result until the button is pressed again
 
     with right:
-        with st.container(key="card_result"):
-            st.html(f"""
-<div style="text-align:center">
-  <div class="fd-section">Chance of taking a fixed deposit if called</div>
-  <div class="fd-gauge" style="--p:{p * 100:.1f}; --c:{colour}">
-    <div class="fd-gauge-text"><b>{pct(p)}</b><span>{p / base_rate:.1f} x the average</span></div>
-  </div>
-  <span class="fd-badge" style="--c:{colour}">{tier} priority</span>
-</div>
-<div class="fd-verdict" style="--c:{GREEN if call_now else GREY}">
-  <b>{'Call this client in this round.' if call_now else 'Not in this round.'}</b>
-  {'The chance is above the minimum of ' + pct(call_cut) + '.' if call_now
-   else 'The chance is below the minimum of ' + pct(call_cut) + ' set by the calling rule.'}
-</div>""")
-            if tier == "High":
-                st.success("**Call early.** Among the most promising 10% of clients. Use an experienced agent and have "
-                           "the deposit rates ready.", icon=":material/call:")
-            elif tier == "Medium":
-                st.info("**Call once the High group is done.** Better than average.", icon=":material/schedule:")
+        if not showing:
+            st.session_state["last_chance"] = None
+            if checked is None:
+                message = ("Fill in the client's details, then press <b>Check this client</b> to see their chance "
+                           "of taking a fixed deposit.")
             else:
-                st.warning("**Low priority.** Unlikely to subscribe now. A cheaper channel (SMS or email) or a later "
-                           "campaign makes more sense than an agent's time.", icon=":material/sms:")
-            if campaign > 5:
-                st.caption("Clients called more than five times in one campaign rarely subscribe.")
+                message = ("The details have changed since the last check. Press <b>Check this client</b> to see "
+                           "the new chance.")
+            st.html(f'<div class="fd-empty"><div class="fd-empty-icon">%</div>'
+                    f'<div class="fd-section">Chance of taking a fixed deposit if called</div><p>{message}</p></div>')
+        else:
+            p = float(predict(pd.DataFrame([raw_client(values)]))[0])
+            tier = str(tiers(np.array([p]))[0])
+            st.session_state["last_chance"] = p
+            colour = TIERS[tier]
+            call_now = p >= call_cut
+            with st.container(key="card_result"):
+                st.html(f"""
+    <div style="text-align:center">
+      <div class="fd-section">Chance of taking a fixed deposit if called</div>
+      <div class="fd-gauge" style="--p:{p * 100:.1f}; --c:{colour}">
+        <div class="fd-gauge-text"><b>{pct(p)}</b><span>{p / base_rate:.1f} x the average</span></div>
+      </div>
+      <span class="fd-badge" style="--c:{colour}">{tier} priority</span>
+    </div>
+    <div class="fd-verdict" style="--c:{GREEN if call_now else GREY}">
+      <b>{'Call this client in this round.' if call_now else 'Not in this round.'}</b>
+      {'The chance is above the minimum of ' + pct(call_cut) + '.' if call_now
+       else 'The chance is below the minimum of ' + pct(call_cut) + ' set by the calling rule.'}
+    </div>""")
+                if tier == "High":
+                    st.success("**Call early.** Among the most promising 10% of clients. Use an experienced agent and have "
+                               "the deposit rates ready.", icon=":material/call:")
+                elif tier == "Medium":
+                    st.info("**Call once the High group is done.** Better than average.", icon=":material/schedule:")
+                else:
+                    st.warning("**Low priority.** Unlikely to subscribe now. A cheaper channel (SMS or email) or a later "
+                               "campaign makes more sense than an agent's time.", icon=":material/sms:")
+                if campaign > 5:
+                    st.caption("Clients called more than five times in one campaign rarely subscribe.")
 
-        drivers = reasons(values, p)
-        with st.container(key="card_reasons"):
-            st.html('<div class="fd-section">What moves this estimate</div>')
-            if drivers.empty:
-                st.write("This client looks like a typical client, so no single detail moves the estimate much.")
-            else:
-                drivers["label"] = drivers["factor"] + ": " + drivers["value"]
-                drivers["direction"] = np.where(drivers["effect"] > 0, "raises the chance", "lowers the chance")
-                base = alt.Chart(drivers).encode(
-                    y=alt.Y("label:N", sort=None, title=None, axis=alt.Axis(labelLimit=220)),
-                    x=alt.X("effect:Q", title="Percentage points", axis=alt.Axis(tickCount=5)),
-                    tooltip=[alt.Tooltip("label:N", title="Detail"), alt.Tooltip("direction:N", title="Effect"),
-                             alt.Tooltip("effect:Q", title="Points", format="+.1f")])
-                bars = base.mark_bar(cornerRadius=4, height=18).encode(
-                    color=alt.Color("direction:N", legend=None,
-                                    scale=alt.Scale(domain=["raises the chance", "lowers the chance"],
-                                                    range=[BLUE, ORANGE])))
-                zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=GREY).encode(x="x:Q")
-                show_chart(bars + zero, 40 * len(drivers) + 60)
-                st.caption("Each bar compares this client with the same client given a typical value instead "
-                           f"({nice(t['job']).lower()}, {nice(t['marital_status']).lower()}, {t['education']} education, "
-                           f"about {round(t['balance']):,} euros, no earlier campaign).")
+            compared = reasons(values, p)
+            drivers = compared[compared["effect"].abs() >= 0.5].head(6).copy() if not compared.empty else compared
+            little = [] if compared.empty else compared.loc[compared["effect"].abs() < 0.5, "factor"].tolist()
+            with st.container(key="card_reasons"):
+                st.html('<div class="fd-section">What moves this estimate</div>')
+                if drivers.empty:
+                    st.write("This client looks like a typical client, so no single detail moves the estimate much.")
+                else:
+                    drivers["label"] = drivers["factor"] + ": " + drivers["value"]
+                    drivers["direction"] = np.where(drivers["effect"] > 0, "raises the chance", "lowers the chance")
+                    base = alt.Chart(drivers).encode(
+                        y=alt.Y("label:N", sort=None, title=None, axis=alt.Axis(labelLimit=220)),
+                        x=alt.X("effect:Q", title="Percentage points", axis=alt.Axis(tickCount=5)),
+                        tooltip=[alt.Tooltip("label:N", title="Detail"), alt.Tooltip("direction:N", title="Effect"),
+                                 alt.Tooltip("effect:Q", title="Points", format="+.1f")])
+                    bars = base.mark_bar(cornerRadius=4, height=18).encode(
+                        color=alt.Color("direction:N", legend=None,
+                                        scale=alt.Scale(domain=["raises the chance", "lowers the chance"],
+                                                        range=[BLUE, ORANGE])))
+                    zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=GREY).encode(x="x:Q")
+                    show_chart(bars + zero, 40 * len(drivers) + 60)
+                    st.caption("Each bar compares this client with the same client given a typical value instead "
+                               f"({nice(t['job']).lower()}, {nice(t['marital_status']).lower()}, {t['education']} education, "
+                               f"about {round(t['balance']):,} euros, no earlier campaign).")
+                if little:
+                    st.caption(f"Also checked, but barely moved the estimate (less than half a point): "
+                               f"{', '.join(little).lower()}. Details that match the typical client are not compared.")
     st.caption("Chances come from 2008 to 2010 calls: 20% means about 20 in every 100 similar clients subscribed then.")
 
 # ---------------------------------------------------------------------------

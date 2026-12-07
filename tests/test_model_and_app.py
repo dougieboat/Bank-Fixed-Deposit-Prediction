@@ -46,11 +46,16 @@ def test_metadata_has_app_fields():
 def test_app_runs_and_scores_a_client():
     at = AppTest.from_file(APP, default_timeout=120).run()
     assert not at.exception
-    first = at.session_state["last_chance"]          # the client is scored as soon as the page opens
+    assert at.session_state["last_chance"] is None   # nothing is shown until the button is pressed
+    check = [b for b in at.button if b.label == "Check this client"][0]
+    check.click().run()
+    first = at.session_state["last_chance"]
     assert 0 < first < 1
-    at.number_input[0].set_value(65).run()           # an older client: the score updates straight away
+    at.number_input[0].set_value(65).run()           # a change hides the old result
+    assert at.session_state["last_chance"] is None
+    [b for b in at.button if b.label == "Check this client"][0].click().run()
     assert not at.exception
-    assert at.session_state["last_chance"] != first
+    assert 0 < at.session_state["last_chance"] < 1 and at.session_state["last_chance"] != first
 
 
 def test_app_scores_the_sample_list():

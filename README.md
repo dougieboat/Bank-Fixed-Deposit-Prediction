@@ -42,7 +42,7 @@ The project covers the full workflow:
 
 No installation needed: open the link in any browser, on a computer or a phone.
 
-- **Check a client:** enter one client's details and the chance of subscribing updates as you type, with a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.
+- **Check a client:** enter one client's details and press Check this client to see the chance of subscribing, with a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.
 - **Rank a call list:** upload a CSV with the original column names (or try the 300-client sample) to get the list sorted by chance, the subscriptions to expect and a download of the ranked list. The file is checked first and any problems are explained.
 - **Who to call** (side panel): a set number of calls, call whenever a call pays for itself, or your own minimum chance. The app explains the rule in a sentence.
 - **How good is the model?** and **About** tabs explain the results and the terms.
