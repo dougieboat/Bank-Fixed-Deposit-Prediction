@@ -1,283 +1,113 @@
 {
-  "headline": "Using only what the bank knows before it calls, the model puts 53% of the subscribers in the top 20% of a call list, and its expected total (1,074) was close to what really happened (1,058).",
+  "headline": "Using only what the bank knows before it calls, the model puts 53% of the subscribers in the top 20% of a call list, and its expected total (1,072) was close to what really happened (1,058).",
   "summary": [
-    "A Portuguese bank sold fixed deposits by phone between May 2008 and November 2010. Of 45,211 calls, only 11.7% ended in a subscription, so most of the call centre's time went on clients who said no. This project looks at who says yes, and builds a model that scores each client before the call so the most promising clients can be called first.",
-    "The strongest signs of a yes are a success in an earlier campaign (64.7% subscribe again), being a student or retired, being 60 or older, and having savings without loans. Repeated calls in the same campaign bring less and less. The subscription rate also changed hugely over time, from 5% in 2008 to 52% in 2010, which shapes how the model should be used.",
-    "Six model types were compared with four ways of handling the rare yes answers. XGBoost with no rebalancing was chosen. On 9,042 clients it never saw, it reached a PR-AUC of 0.388 (random calling: 0.117) and a ROC-AUC of 0.754. The model is live as a Streamlit app where a single client can be checked or a whole call list ranked."
+    "A Portuguese bank sold fixed deposits by phone between May 2008 and November 2010. Of 45,211 calls, only 11.7% ended in a subscription, so most of the call centre's time went on clients who said no.",
+    "The clearest signs of a yes are a success in an earlier campaign (64.7% subscribe again), being a student or retired, being 60 or older, and having savings without loans. Repeated calls in the same campaign bring less and less.",
+    "A model now scores each client before the call. Calling the top 20% of a scored list reaches about half of all subscribers, 2.7 times more per call than calling at random. It is live in a web app where one client can be checked or a whole call list ranked."
   ],
   "introduction": [
     "Fixed deposits are a steady source of funds for a bank: the client locks money away for a fixed period at an agreed interest rate. The bank in this dataset sold them through phone campaigns run by its call centre. Every call costs staff time, and in this data fewer than one call in eight ended in a subscription. In Portugal, where this data comes from, the UK and Australia fixed deposits are commonly known as term deposits or fixed-term deposits, and in the USA as time deposits or certificates of deposit (CDs); the original dataset says \"term deposit\".",
     "If the bank can tell before calling which clients are most likely to say yes, it can call them first, reach more subscribers with the same staff, and leave the least likely clients for cheaper channels such as SMS or email. The same scores, added up, also give an expected number of subscriptions for planning.",
-    "This project answers one question: using only what the bank knows before the call, how likely is a client to take a fixed deposit? It then turns those chances into a ranked call list and packages everything in a web app."
+    "This project answers one question: using only what the bank knows before the call, how likely is a client to take a fixed deposit? It then turns those chances into a ranked call list and a web app the call centre can use."
   ],
   "objectives": [
-    {
-      "id": "O1",
-      "title": "Find the client groups with the highest and lowest subscription rates.",
-      "short": "Find the groups that subscribe most and least",
-      "work": "Subscription rate by job, age, education and marital status (section 5)."
-    },
-    {
-      "id": "O2",
-      "title": "Measure how money and personal details (balance, loans, job, age, education) relate to subscribing.",
-      "short": "Relate money, loans and personal details to subscribing",
-      "work": "Rates by balance band, housing and personal loan, credit default (section 5)."
-    },
-    {
-      "id": "O3",
-      "title": "Measure how the contact channel, the number of calls and earlier campaigns relate to subscribing.",
-      "short": "Relate channel, call count and past campaigns to subscribing",
-      "work": "Rates by contact type, calls in this campaign and earlier-campaign outcome; the time pattern (sections 5 and 6)."
-    },
-    {
-      "id": "O4",
-      "title": "Build and test a model that predicts the chance of subscribing before the call.",
-      "short": "Predict the chance of subscribing before the call",
-      "work": "Leakage and calendar checks, group-aware split, calibration, holdout and out-of-time tests (sections 6 to 9)."
-    },
-    {
-      "id": "O5",
-      "title": "Compare models on how many subscribers they find within a fixed call budget.",
-      "short": "Find the most subscribers within a call budget",
-      "work": "Six models, four imbalance strategies, tuning, cut-offs and call budgets, the app (sections 8, 9 and 13)."
-    }
+    "Find the client groups most and least likely to take a fixed deposit.",
+    "See how money matters, such as the account balance and loans, relate to saying yes.",
+    "See how the way the bank calls (the channel, the number of calls and earlier campaigns) relates to saying yes.",
+    "Build a model that gives each client a chance of saying yes, using only what is known before the call, and test it fairly on clients it has never seen.",
+    "Turn those chances into a simple calling rule that finds the most subscribers for a given number of calls."
   ],
-  "insights": [
+  "findings": [
     {
-      "id": "I1",
-      "objective": "O1, O2",
-      "headline": "Students, retirees and the over-60s say yes most",
-      "detail": "Students subscribe at 28.7% and retired clients at 22.8%, two to three times the 11.7% average, while blue-collar workers, the largest job group, subscribe at only 7.3%. Age follows a U shape: 17.6% for the under-30s, 33.6% for clients aged 60 and over, and about 9% to 11% in between. Single clients (14.9%) subscribe more than married ones (10.1%).",
-      "slide": "Students 28.7%, retired 22.8%, over-60s 33.6%, against 7.3% for blue-collar workers."
+      "title": "Students, retirees and the over-60s say yes most",
+      "text": "Students subscribe at 28.7% and retired clients at 22.8%, two to three times the 11.7% average. Blue-collar workers, the largest job group, subscribe at only 7.3%. Age follows a U shape: 17.6% for the under-30s, 33.6% for clients aged 60 and over, and about 9% to 11% in between. Single clients (14.9%) subscribe more than married ones (10.1%).",
+      "short": "Students 28.7%, retired 22.8%, over-60s 33.6%, against 7.3% for blue-collar workers.",
+      "figure": "rate_by_client.png",
+      "caption": "Subscription rate by client group. The dashed line is the 11.7% average."
     },
     {
-      "id": "I2",
-      "objective": "O2",
-      "headline": "Savings help, loans hold clients back",
-      "detail": "Clients with a housing loan subscribe at 7.7% against 16.7% without one, and those with a personal loan at 6.7% against 12.7%. Overdrawn clients subscribe at 5.6%, while balances of 2,001 to 5,000 euros reach 17.1%. A deposit needs spare money, and clients paying off debt have less of it.",
-      "slide": "Housing loan 7.7% vs 16.7% without; overdrawn 5.6% vs 17.1% for 2,001 to 5,000 euros."
+      "title": "Savings help, loans hold clients back",
+      "text": "Clients with a housing loan subscribe at 7.7% against 16.7% without one, and those with a personal loan at 6.7% against 12.7%. Overdrawn clients subscribe at 5.6%, while balances of 2,001 to 5,000 euros reach 17.1%. A deposit needs spare money, and clients paying off debt have less of it.",
+      "short": "Housing loan 7.7% against 16.7% without; overdrawn 5.6% against 17.1% for 2,001 to 5,000 euros."
     },
     {
-      "id": "I3",
-      "objective": "O1, O3",
-      "headline": "A past success is the strongest signal",
-      "detail": "Clients whose earlier campaign ended in a subscription subscribe again at 64.7%, more than five times the average. Having been contacted before at all lifts the rate to 23.1%, against 9.2% for clients never called. The model leans on these earlier-campaign columns more than on any others. Mobile (14.9%) and landline (13.4%) calls work about equally well.",
-      "slide": "Past success: 64.7% subscribe again. Contacted before: 23.1% vs 9.2% never contacted."
+      "title": "A past success is the strongest signal",
+      "text": "Clients whose earlier campaign ended in a subscription say yes again 64.7% of the time, more than five times the average. Having been contacted before at all lifts the rate to 23.1%, against 9.2% for clients never called. The model leans on these columns more than on any others. Mobile (14.9%) and landline (13.4%) calls work about equally well.",
+      "short": "Past success: 64.7% subscribe again. Contacted before: 23.1% against 9.2%.",
+      "figure": "rate_by_contact.png",
+      "caption": "Subscription rate by contact type, calls in this campaign and earlier-campaign outcome."
     },
     {
-      "id": "I4",
-      "objective": "O3",
-      "headline": "Each extra call brings less",
-      "detail": "The rate is highest on the first call of a campaign (14.6%), falls to 11.2% at two or three calls, 7.9% at five and 3.9% after more than ten. Part of this is natural, because a client who says yes early is not called again, but it still shows that clients who need many calls rarely subscribe.",
-      "slide": "First call 14.6%, fifth call 7.9%, more than ten calls 3.9%."
+      "title": "Each extra call brings less",
+      "text": "The rate is highest on the first call of a campaign (14.6%), falls to 11.2% at two or three calls, 7.9% at five and 3.9% after more than ten. Part of this is natural, because a client who says yes early is not called again, but clients who need many calls rarely subscribe.",
+      "short": "First call 14.6%, fifth call 7.9%, more than ten calls 3.9%."
     },
     {
-      "id": "I5",
-      "objective": "O4, O5",
-      "headline": "The model ranks clients well before the call",
-      "detail": "Using only details known before calling, XGBoost scored a PR-AUC of 0.388 (random calling: 0.117) and a ROC-AUC of 0.754 on 9,042 unseen clients. Calling the top 20% of the list reaches 53% of subscribers and the top 30% reaches 64%. Its expected total was 1,074 subscribers against 1,058 actual, inside the 95% range. The tree models finished within 0.01 PR-AUC of each other, and SMOTE never helped.",
-      "slide": "Holdout PR-AUC 0.388 (random 0.117). Top 20% of the list holds 53% of subscribers. 1,074 expected vs 1,058 actual."
+      "title": "The model ranks clients well before the call",
+      "text": "Using only details known before calling, the model scored a PR-AUC of 0.391 on 9,042 clients it had never seen (random calling scores 0.117). Calling the top 20% of a scored list reaches 53% of the subscribers and the top 30% reaches 64%. Adding up the chances gave 1,072 expected subscribers against 1,058 real ones.",
+      "short": "Top 20% of the list holds 53% of subscribers. 1,072 expected against 1,058 real.",
+      "figure": "holdout_lift.png",
+      "caption": "Clients the model never saw: real and predicted rate by tenth of the list (left), and the share of subscribers found as more of the list is called (right)."
     },
     {
-      "id": "I6",
-      "objective": "O4",
-      "headline": "Timing changes the totals, not the ranking",
-      "detail": "The subscription rate rose from 5.1% in 2008 to 17.1% in 2009 and 51.6% in 2010, as the bank made far fewer calls. Trained on calls before May 2009, the model still ranked later clients well (PR-AUC 0.485 against 0.277 for random calling) but predicted a 15.6% rate when 27.7% subscribed. The order can be trusted more than the total.",
-      "slide": "Rate rose from 5% (2008) to 52% (2010). On later calls: ranking held, total predicted 15.6% vs 27.7%."
+      "title": "Timing changes the totals, not the order",
+      "text": "The subscription rate rose from 5.1% in 2008 to 17.1% in 2009 and 51.6% in 2010, as the bank made far fewer calls. Trained on calls before May 2009, the model still put later clients in a good order, but expected 15.4% to subscribe when 27.6% did. The order can be trusted more than the total.",
+      "short": "Rate rose from 5% (2008) to 52% (2010). On later calls the order held, but the total was too low.",
+      "figure": "calls_and_rate_over_time.png",
+      "caption": "Calls per month (bars) and subscription rate (line), May 2008 to November 2010."
     }
   ],
   "recommendations": [
     {
-      "id": "R1",
-      "insight": "I5",
-      "objective": "O4, O5",
-      "headline": "Rank every call list by score",
-      "detail": "Score each new call list in the app and work from the top. With a budget of 20% of the list, we should expect to reach about half of the subscribers; the break-even rule (call when the chance is above 1 in 10) calls about a third of the list and reaches about two thirds.",
-      "effect": "About 2.6 times more subscribers per call than calling in random order, for the top 20%.",
-      "slide": "Work from the top of the scored list: 20% of calls reach about half the subscribers."
+      "title": "Rank every call list and work from the top",
+      "text": "Score each new call list in the app and call the highest chances first. With time for 20% of the list, we should expect to reach about half of the subscribers. If one deposit earns about ten times the cost of a call, calling everyone with a chance of 10% or more covers about a third of the list and reaches about two thirds of the subscribers.",
+      "effect": "About 2.7 times more subscribers per call than calling in random order.",
+      "short": "20% of the calls reach about half the subscribers."
     },
     {
-      "id": "R2",
-      "insight": "I3",
-      "objective": "O1, O3",
-      "headline": "Call past successes first",
-      "detail": "Put clients who subscribed in an earlier campaign at the very top of every list, followed by clients contacted before. They are a small group (about 3% of clients) but two in three of them say yes.",
-      "effect": "The highest-yield calls are made before staff time runs out.",
-      "slide": "Two in three past subscribers say yes again: call them first."
+      "title": "Call past subscribers first",
+      "text": "Put clients who subscribed in an earlier campaign at the very top of every list, followed by clients contacted before. They are a small group (about 3% of clients), but two in three say yes again.",
+      "effect": "The best calls are made before staff time runs out.",
+      "short": "Two in three past subscribers say yes again."
     },
     {
-      "id": "R3",
-      "insight": "I4",
-      "objective": "O3",
-      "headline": "Limit repeat calls to about five",
-      "detail": "Set a limit of about five calls to the same client in one campaign. After that, move the client to a cheaper channel or a later campaign. Staff time saved goes to clients higher up the list.",
-      "effect": "Fewer wasted calls on clients whose chance has fallen below 8%.",
-      "slide": "After about five calls the rate is below 8%: move the client to SMS or a later campaign."
+      "title": "Stop at about five calls per client",
+      "text": "Set a limit of about five calls to the same client in one campaign. After that, move the client to SMS, email or a later campaign, and give the time to clients higher up the list.",
+      "effect": "Fewer calls spent on clients whose chance has fallen below 8%.",
+      "short": "After five calls the rate is below 8%."
     },
     {
-      "id": "R4",
-      "insight": "I1, I2",
-      "objective": "O1, O2",
-      "headline": "Shape the offer around savers",
-      "detail": "Write scripts and offers for the groups who say yes most: retirees, students and clients with savings and no loans. For clients with loans, test a smaller or more flexible deposit rather than the standard one. This is a suggestion to test, since the data shows who says yes, not why.",
-      "effect": "Better conversations with the clients most likely to subscribe, and a fair test for the rest.",
-      "slide": "Target retirees, students and savers; test a flexible deposit for clients with loans."
+      "title": "Shape the offer around savers",
+      "text": "Write scripts for the groups who say yes most: retirees, students and clients with savings and no loans. For clients with loans, test a smaller or more flexible deposit. This is a test to run, since the data shows who says yes, not why.",
+      "effect": "Better conversations with the likeliest clients, and a fair test for the rest.",
+      "short": "Retirees, students and savers first; test a flexible deposit for clients with loans."
     },
     {
-      "id": "R5",
-      "insight": "I6",
-      "objective": "O4",
-      "headline": "Check the forecast after each campaign",
-      "detail": "Compare the model's expected subscriptions with the real number after every campaign. When they drift apart, retrain on the latest calls before using the totals for planning. The ranking can be used straight away.",
-      "effect": "Drift like the 2009 jump is caught after one campaign instead of misleading plans for months.",
-      "slide": "Compare expected and actual after each campaign; retrain when they drift apart."
+      "title": "Check the forecast after every campaign",
+      "text": "Compare the expected number of subscriptions with the real number after each campaign. When they drift apart, retrain the model on the latest calls before using the totals for planning. The ranking can be used straight away.",
+      "effect": "A shift like the 2009 jump is caught after one campaign, not months later.",
+      "short": "Compare expected and real; retrain when they drift."
     },
     {
-      "id": "R6",
-      "insight": "I3, I6",
-      "objective": "O3, O4",
-      "headline": "Record every call outcome fully",
-      "detail": "Make the contact type and the campaign outcome required fields. In 2008 the contact type was left blank for two months and 82% of clients have no earlier-campaign record, yet that record is the strongest predictor.",
-      "effect": "Each new campaign makes the next round of scores sharper.",
-      "slide": "Make contact type and campaign outcome required: the history drives the scores."
+      "title": "Record every call outcome fully",
+      "text": "Make the contact type and the campaign outcome required fields. In 2008 the contact type was left blank for two months, and 82% of clients have no earlier-campaign record, yet that record is the strongest signal the model has.",
+      "effect": "Each campaign makes the next round of scores sharper.",
+      "short": "The call history drives the scores."
     }
   ],
-  "cleaning_notes": [
-    "The data arrived with few true errors. The work was mostly about codes and blanks that mean something: -1 in pdays means \"never contacted\", and blanks in poutcome mean the same thing for 36,954 clients. These were recoded so the model sees what they mean, instead of a fake number.",
-    "Age (18 to 95), balance and the number of calls have long tails, but the extremes are real clients, so they were kept. Trees are not bothered by skew, and a Yeo-Johnson transform did not help the logistic regression either (PR-AUC 0.3706 against 0.3709)."
-  ],
-  "cleaning_rules": [
-    {
-      "field": "All columns",
-      "problem": "Mixed naming (pdays, poutcome, day_of_week)",
-      "rule": "Renamed to clear snake_case names (days_since_prior, prior_outcome, day_of_month)."
-    },
-    {
-      "field": "Text columns",
-      "problem": "Possible spacing and case differences; \"admin.\" with a full stop",
-      "rule": "Trimmed and lower-cased; \"admin.\" becomes \"admin\"."
-    },
-    {
-      "field": "pdays",
-      "problem": "-1 is a code for \"never contacted\", not a number of days",
-      "rule": "-1 becomes blank; filled with the training median inside the pipeline."
-    },
-    {
-      "field": "previous",
-      "problem": "One client with 275 earlier contacts, far beyond any other",
-      "rule": "Values above 100 become blank."
-    },
-    {
-      "field": "age",
-      "problem": "Checked for impossible ages",
-      "rule": "Ages outside 18 to 100 become blank (none in this data)."
-    },
-    {
-      "field": "job, education",
-      "problem": "288 and 1,857 blanks",
-      "rule": "Labelled \"unknown\"."
-    },
-    {
-      "field": "contact",
-      "problem": "13,020 blanks, 12,443 of them from May and June 2008",
-      "rule": "Labelled \"not recorded\"."
-    },
-    {
-      "field": "poutcome",
-      "problem": "36,959 blanks: 36,954 never contacted, 5 real gaps",
-      "rule": "\"not contacted\" when previous is 0, otherwise \"unknown\"."
-    },
-    {
-      "field": "contacted_before",
-      "problem": "New column",
-      "rule": "\"yes\" when previous is above 0, otherwise \"no\"."
-    },
-    {
-      "field": "duration, day, month",
-      "problem": "Known only after the call, or record when the call was made",
-      "rule": "Dropped from the model."
-    }
-  ],
-  "missing_table": [
-    [
-      "job",
-      "288",
-      "11.8%",
-      "11.7%",
-      "Random and tiny: \"unknown\" label"
-    ],
-    [
-      "education",
-      "1,857",
-      "13.6%",
-      "11.6%",
-      "Linked to the outcome: \"unknown\" label"
-    ],
-    [
-      "contact",
-      "13,020",
-      "4.1%",
-      "14.8%",
-      "Almost all from May and June 2008: \"not recorded\" label"
-    ],
-    [
-      "poutcome",
-      "36,959",
-      "9.2%",
-      "23.1%",
-      "Never contacted: \"not contacted\" (5 real gaps \"unknown\")"
-    ],
-    [
-      "pdays (as blank)",
-      "36,954",
-      "9.2%",
-      "23.1%",
-      "Never contacted: blank, median fill in the pipeline, plus contacted_before"
-    ]
-  ],
-  "missing_notes": [
-    "The University of California, Irvine (UCI) copy stores \"unknown\" as a blank, so blanks here are the bank's own \"unknown\" entries. The rates show the gaps are not random for most columns: contact is missing only in the bank's weakest months, and education is missing slightly more often for clients who subscribed. Filling these with the most common value would hide that, so each gets its own label.",
-    "The poutcome and pdays blanks are not lost data at all: they mark the 82% of clients who were never contacted before. These rules are fixed, so they run before the split and inside the saved model."
-  ],
-  "driver_notes_client": [
-    "Students (28.7%) and retired clients (22.8%) subscribe most, and blue-collar workers least (7.3%). Age follows a U shape, with the over-60s at 33.6%. More education goes with more subscriptions (tertiary 15.0%, primary 8.6%), and single clients subscribe more than married ones (14.9% against 10.1%).",
-    "Money matters: overdrawn clients subscribe at 5.6% and those with a zero balance at 8.3%, while balances of 2,001 to 5,000 euros reach 17.1%. Clients with a housing loan subscribe at 7.7% against 16.7% without, and clients in default at 6.4%."
-  ],
-  "driver_notes_contact": [
-    "A success in an earlier campaign is the strongest signal: 64.7% subscribe again. Clients contacted before subscribe at 23.1%, against 9.2% for those never called.",
-    "The first call of a campaign works best (14.6%), and the rate falls with every extra call to 3.9% after more than ten. Mobile and landline work about equally (14.9% and 13.4%); the low 4.1% for \"not recorded\" reflects the weak months of mid-2008, not a channel."
-  ],
-  "duration_note": "Calls under one minute almost never end in a subscription (0.2%), while calls over ten minutes do nearly half the time (48.4%). Long calls happen because the client is saying yes, and the bank only knows the length after hanging up. A model using it would look excellent in testing and be useless for deciding who to call, so it was dropped. The dataset's authors give the same warning.",
-  "time_note": "In 2008 the bank made thousands of calls a month and about 5% worked. From mid-2009 it made a few hundred calls a month and most of them worked. The data cannot say why (better targeting, the interest rates of the time, or a change in who was put on the lists), so this is a pattern, not a cause. It matters because a model trained on all three years will meet future campaigns that look different again.",
-  "calendar_note": "With shuffled cross-validation, adding month and day looks like a big gain (PR-AUC 0.452 against 0.394). Tested properly on later calls, most of the gain disappears (0.468 against 0.460), so it was mostly the model remembering campaign waves. Month and day were left out because the model scores a list before the calls, everyone on one list is called in the same month, the small out-of-time gain comes from a single split and is smaller than the usual fold-to-fold spread (about 0.02), and the month mainly tracks how hard the bank was calling in 2008 to 2010. This is a judgement call; a bank with its own monthly history could test adding the month back.",
-  "validation_points": [
-    "Only details known before the call are used: call length is dropped as leakage, and month and day are left out (section 6).",
-    "552 clients (1.2%) have an identical twin on every model input. Twins were kept on the same side of every split (StratifiedGroupKFold), so no holdout client has a copy in training.",
-    "20% of clients (9,042) were held out and used once, at the very end. Model choice, tuning, calibration and cut-offs used the training data only.",
-    "Every cross-validation used the same 5 grouped and stratified folds, so all 24 model and strategy combinations were scored on equal terms.",
-    "All cleaning, filling, encoding and rebalancing happen inside one pipeline, fitted on training folds only, so nothing leaks from the test folds.",
-    "An out-of-time test trained on calls before May 2009 and tested on later calls, to see how the model copes with change."
-  ],
-  "model_note": "The tree models sit very close together, with gaps smaller than one standard deviation across folds, so the inputs matter more than the choice of model here. Logistic regression is clearly behind, which suggests the effects are not straight lines (age matters most at the young and old ends). SMOTE and SMOTEENN never won for any model, and class weights helped only slightly, for HistGradientBoosting and LightGBM. The top three were tuned; XGBoost gained the most and was chosen, with a slow learning rate (0.02), 400 trees of depth 5 and 70% of rows per tree.",
-  "calibration_note": "XGBoost's raw chances were already close to the truth: the average predicted chance was 11.68% against an actual 11.70%, with an ECE of 0.0045. Isotonic calibration tied on Brier score but squashed the scores into fewer steps and lost some ranking power, and sigmoid was worse. So the model is used without a calibration step.",
-  "cutoff_note": "A cut-off turns a chance into a decision. Cut-offs were set for call budgets of 10%, 20% and 30% of the list, for the best F1 score, for the best value under the assumption that one subscription is worth ten calls (the break-even chance is 1 in 10), and the usual 0.5 for comparison. The 0.5 cut-off calls only 3% of the list and misses 82% of subscribers, so it is the wrong tool for a call centre.",
-  "forecast_note": "Adding up the chances gave 1,074 expected subscribers against 1,058 actual, well inside the 95% range. Every group by contact type and housing loan is inside its range. The one miss is clients whose earlier campaign failed: 133 expected against 106, so the model is a little too hopeful about them.",
-  "oot_note": "The later calls subscribed at 27.7%, but the model trained on the early months predicted 15.6%: nothing in the client details tells it that the whole campaign has become more successful. The ranking still held (PR-AUC 0.485 against 0.277 for random calling). So the model is safe for ordering a list, but its total should be checked against the latest real rate before it is used for planning.",
-  "importance_note": "The model leans most on the earlier-campaign columns (poutcome, previous and pdays), then the contact type, age and the housing loan. Job, education, marital status and credit default add almost nothing once the other columns are known, probably because job overlaps with age (students are young, retirees are old).",
   "limitations": [
     "The data covers one Portuguese bank from 2008 to 2010, during the financial crisis. The model would need retraining before use at another bank or in another market, such as a bank in Ghana.",
-    "The subscription rate changed hugely over time. The model's totals break when the overall rate shifts (section 9.2), so they must be checked against recent campaigns.",
-    "Month and day were left out on purpose (section 6). A bank with its own monthly history could test adding the month back.",
-    "The value rule assumes one subscription is worth ten calls, an assumption for illustration. The app lets the user change it.",
+    "The subscription rate changed a lot over time. The model's totals break when the overall rate shifts, so they must be checked against recent campaigns.",
+    "The break-even rule uses 50 euros for a deposit and 5 euros for a call. These are figures for illustration; the app lets the user change them.",
     "The \"not recorded\" contact type partly stands for \"an early-2008 call\", so scores for clients with no contact type lean on that period.",
     "The model shows patterns, not causes. It cannot say whether calling a client fewer times would make them more likely to subscribe."
   ],
   "app_points": [
-    "Check a Client: enter one client's details to see the chance of subscribing, a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.",
-    "Rank a Call List: upload a CSV with the original column names (or use the 300-client sample) to get the list sorted by chance, the subscriptions to expect and a download of the ranked list. The file is checked first and problems are explained.",
-    "The calling rule in the sidebar sets who to call: a call budget (10%, 20% or 30%), the break-even value of a subscription, or a custom cut-off.",
-    "Model Performance shows the holdout results, the decile chart and what the model relies on; About and Glossary explains the terms and cites the data.",
-    "A theme switch offers Light, Dark and System (follows the phone, computer or browser setting)."
+    "Check a client: enter one client's details and the chance of subscribing updates as you type, with a call priority (High, Medium or Low), a suggested action and the main reasons behind the score.",
+    "Rank a call list: upload a CSV file with the original column names (or try the 300-client sample) to get the list sorted by chance, the subscriptions to expect and a download of the ranked list.",
+    "Who to call: in the side panel, choose how many calls the team can make, or let the app work out when a call pays for itself, or set the minimum chance yourself. The app explains each rule in a sentence.",
+    "How good is the model: the results on unseen clients, the capture chart and what the model relies on.",
+    "Light, dark or system theme from the icons at the top right."
   ],
   "glossary": [
     [
@@ -341,20 +171,12 @@
       "Average squared gap between the predicted chance and what happened (lower is better)."
     ],
     [
-      "ECE (expected calibration error)",
-      "Average gap between predicted and actual rates across ten score bands."
-    ],
-    [
       "Class weights",
       "Telling the model to count each subscriber more heavily in training, because they are rare."
     ],
     [
       "SMOTE (Synthetic Minority Over-sampling Technique)",
       "Creating synthetic subscribers between real ones to balance the training data."
-    ],
-    [
-      "SMOTEENN",
-      "SMOTE followed by Edited Nearest Neighbours, which also removes training rows that look out of place."
     ],
     [
       "Out-of-time test",
@@ -365,52 +187,138 @@
       "The drop in performance when one column is shuffled; a big drop means the model relies on it."
     ],
     [
-      "MCAR, MAR, MNAR",
-      "Missing completely at random; missing at random (linked to other columns); missing not at random (linked to the value itself)."
+      "Naive Bayes",
+      "A very simple model that treats every column as unrelated to the others; used here as the floor to beat."
     ],
     [
-      "Yeo-Johnson",
-      "A transform that reduces skew and, unlike a log, works with zero and negative values."
+      "XGBoost",
+      "A model that builds a few hundred small decision trees one after another, each fixing some of the mistakes of the ones before."
+    ],
+    [
+      "Tuning",
+      "Trying different settings for a model and keeping the ones that score best in cross-validation."
     ]
   ],
+  "technical": {
+    "cleaning_notes": [
+      "The data arrived with few true errors. The work was mostly about codes and blanks that mean something: -1 in pdays means \"never contacted\", and blanks in poutcome mean the same thing for 36,954 clients. These were recoded so the model sees what they mean, instead of a fake number.",
+      "Age (18 to 95), balance and the number of calls have long tails, but the extremes are real clients, so they were kept. The final model is made of decision trees, which only care about the order of the values, so skew does not affect it."
+    ],
+    "cleaning_rules": [
+      {
+        "field": "All columns",
+        "problem": "Mixed naming (pdays, poutcome, day_of_week)",
+        "rule": "Renamed to clear snake_case names (days_since_prior, prior_outcome, day_of_month)."
+      },
+      {
+        "field": "Text columns",
+        "problem": "Possible spacing and case differences; \"admin.\" with a full stop",
+        "rule": "Trimmed and lower-cased; \"admin.\" becomes \"admin\"."
+      },
+      {
+        "field": "pdays",
+        "problem": "-1 is a code for \"never contacted\", not a number of days",
+        "rule": "-1 becomes blank; filled with the training median inside the pipeline."
+      },
+      {
+        "field": "previous",
+        "problem": "One client with 275 earlier contacts, far beyond any other",
+        "rule": "Values above 100 become blank."
+      },
+      {
+        "field": "age",
+        "problem": "Checked for impossible ages",
+        "rule": "Ages outside 18 to 100 become blank (none in this data)."
+      },
+      {
+        "field": "job, education",
+        "problem": "288 and 1,857 blanks",
+        "rule": "Labelled \"unknown\"."
+      },
+      {
+        "field": "contact",
+        "problem": "13,020 blanks, 12,443 of them from May and June 2008",
+        "rule": "Labelled \"not recorded\"."
+      },
+      {
+        "field": "poutcome",
+        "problem": "36,959 blanks: 36,954 never contacted, 5 real gaps",
+        "rule": "\"not contacted\" when previous is 0, otherwise \"unknown\"."
+      },
+      {
+        "field": "contacted_before",
+        "problem": "New column",
+        "rule": "\"yes\" when previous is above 0, otherwise \"no\"."
+      },
+      {
+        "field": "duration, day, month",
+        "problem": "Known only after the call, or record when the call was made",
+        "rule": "Dropped from the model."
+      }
+    ],
+    "missing_table": [
+      [
+        "job",
+        "288",
+        "11.8%",
+        "11.7%",
+        "Random and tiny: \"unknown\" label"
+      ],
+      [
+        "education",
+        "1,857",
+        "13.6%",
+        "11.6%",
+        "Linked to the outcome: \"unknown\" label"
+      ],
+      [
+        "contact",
+        "13,020",
+        "4.1%",
+        "14.8%",
+        "Almost all from May and June 2008: \"not recorded\" label"
+      ],
+      [
+        "poutcome",
+        "36,959",
+        "9.2%",
+        "23.1%",
+        "Never contacted: \"not contacted\" (5 real gaps \"unknown\")"
+      ],
+      [
+        "pdays (as blank)",
+        "36,954",
+        "9.2%",
+        "23.1%",
+        "Never contacted: blank, median fill in the pipeline, plus contacted_before"
+      ]
+    ],
+    "missing_notes": [
+      "The University of California, Irvine (UCI) copy stores \"unknown\" as a blank, so blanks here are the bank's own \"unknown\" entries. The rates show the gaps are not random for most columns: contact is missing only in the bank's weakest months, and education is missing slightly more often for clients who subscribed. Filling these with the most common value would hide that, so each gets its own label.",
+      "The poutcome and pdays blanks are not lost data at all: they mark the 82% of clients who were never contacted before. These rules are fixed, so they run before the split and inside the saved model."
+    ],
+    "duration_note": "Calls under one minute almost never end in a subscription (0.2%), while calls over ten minutes do nearly half the time (48.4%). Long calls happen because the client is saying yes, and the bank only knows the length after hanging up. A model using it would look excellent in testing and be useless for deciding who to call, so it was dropped. The dataset's authors give the same warning.",
+    "time_note": "In 2008 the bank made thousands of calls a month and about 5% worked. From mid-2009 it made a few hundred calls a month and most of them worked. The data cannot say why (better targeting, the interest rates of the time, or a change in who was put on the lists), so this is a pattern, not a cause. It matters because a model trained on all three years will meet future campaigns that look different again.",
+    "calendar_note": "Month and day were left out because everyone on a list is called in the same month, and the month mostly records which campaign wave a call belonged to. Tested on later calls, adding them made the ranking slightly worse (PR-AUC 0.463 against 0.481 without them).",
+    "validation_points": [
+      "Only details known before the call are used: call length is dropped as leakage, and month and day are left out.",
+      "552 clients (1.2%) have an identical twin on every model input. Twins were always kept on the same side of a split, so no test client has a copy in training.",
+      "20% of clients (9,042) were held out and used once, at the very end. Model choice, tuning and the cut-offs used the training data only.",
+      "Every cross-validation used the same 5 grouped and stratified folds, so both models were scored on equal terms.",
+      "All cleaning, filling and encoding happen inside one pipeline, fitted on training folds only, so nothing leaks from the test folds.",
+      "An out-of-time test trained on calls before May 2009 and tested on later calls, to see how the model copes with change."
+    ],
+    "model_note": "Two very different models were compared: Naive Bayes, a very simple model that treats every column as unrelated, and XGBoost, which builds a few hundred small decision trees one after another. XGBoost scored a PR-AUC of 0.402 against 0.320, a gap about four times the spread between folds. Naive Bayes counts the same evidence several times, because several columns describe the earlier campaign. Both were used without rebalancing: PR-AUC depends only on the order of the clients, and rebalancing would push every chance upwards and spoil the expected totals.",
+    "tuning_note": "A grid of 24 XGBoost settings was tried with the same grouped folds. The best was 200 trees, 6 levels deep, each tree seeing 60% of the columns, with a reg_lambda of 3. PR-AUC moved from 0.402 to 0.410, a small gain, so the starting settings were already sensible.",
+    "calibration_note": "The model's chances were already close to the truth: on out-of-fold training predictions the average chance was 11.67% against a real rate of 11.70%, and every score band sat close to the diagonal. So the model is used without any extra correction.",
+    "cutoff_note": "A cut-off turns a chance into a decision. Cut-offs were set on the training data for call budgets of 10%, 20% and 30% of the list, for break-even (a deposit worth 50 euros and a call costing 5 euros, so call when the chance is 10% or more) and the usual 0.5 for comparison. The 0.5 cut-off calls only 3% of the list and misses more than 80% of the subscribers, so it is the wrong tool for a call centre.",
+    "forecast_note": "Adding up the chances gave 1,072 expected subscribers against 1,058 real ones, well inside the 95% range of 1,017 to 1,126.",
+    "oot_note": "The later calls subscribed at 27.6%, but the model trained on the early months expected 15.4%: nothing in the client details tells it that whole campaigns became more successful. The order still held (PR-AUC 0.481 against 0.276 for random calling, and the top 20% subscribed at 50.8%). So the model is safe for ordering a list, but its totals must be checked against recent campaigns.",
+    "importance_note": "The model leans most on the earlier campaign (poutcome and previous), then on the contact type, age and the housing loan. Job, education, marital status and credit default add very little once the other columns are known, probably because they overlap with age and balance (students are young, retirees are old)."
+  },
   "deck": {
     "intro_need": "Every call costs staff time, and fewer than one in eight ends in a yes. Calling the right clients first means more deposits from the same team.",
     "intro_question": "Using only what the bank knows before the call, how likely is this client to take a fixed deposit?",
-    "terms": [
-      [
-        "Fixed deposit",
-        "Money locked away for a set period at an agreed rate. Elsewhere: term deposit or CD."
-      ],
-      [
-        "Subscription rate",
-        "Share of calls that ended in a deposit: 11.7% overall."
-      ],
-      [
-        "Leakage",
-        "Using facts not known at decision time, like call length."
-      ],
-      [
-        "Holdout set",
-        "9,042 clients kept aside and used once, at the end."
-      ],
-      [
-        "PR-AUC",
-        "Ranking quality on the rare yes answers. Random = 0.117."
-      ],
-      [
-        "ROC-AUC",
-        "Chance a subscriber is scored above a non-subscriber. Random = 0.5."
-      ],
-      [
-        "Capture",
-        "Share of all subscribers reached by the calls made."
-      ],
-      [
-        "Calibration",
-        "A 20% chance should mean about 20 in 100 say yes."
-      ]
-    ],
-    "time_note": "Fewer calls, much higher success. A pattern over time, not a proven cause.",
     "job_rates": [
       [
         "Student",
@@ -520,11 +428,44 @@
       ]
     ],
     "leak_note": "Under 1 minute: 0.2% say yes. Over 10 minutes: 48.4%. The length is only known after the call, so it was dropped.",
-    "calendar_note": "They looked strong in shuffled tests (0.452 vs 0.394) but added little on later calls (0.468 vs 0.460). Everyone on a list is called in the same month.",
     "next_steps": [
       "Score each new call list and work from the top",
       "Compare expected and actual subscriptions after every campaign",
       "Retrain on recent calls when the totals drift apart"
+    ],
+    "terms": [
+      [
+        "Fixed deposit",
+        "Money locked away for a set period at an agreed rate. Elsewhere: term deposit or CD."
+      ],
+      [
+        "Subscription rate",
+        "Share of calls that ended in a deposit: 11.7% overall."
+      ],
+      [
+        "Leakage",
+        "Using facts not known at decision time, like call length."
+      ],
+      [
+        "Holdout set",
+        "9,042 clients kept aside and used once, at the end."
+      ],
+      [
+        "PR-AUC",
+        "Ranking quality on the rare yes answers. Random = 0.117."
+      ],
+      [
+        "ROC-AUC",
+        "Chance a subscriber is scored above a non-subscriber. Random = 0.5."
+      ],
+      [
+        "Capture",
+        "Share of all subscribers reached by the calls made."
+      ],
+      [
+        "Calibration",
+        "A 20% chance should mean about 20 in 100 say yes."
+      ]
     ]
   }
 }
