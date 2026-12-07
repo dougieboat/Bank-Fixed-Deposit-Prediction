@@ -44,7 +44,7 @@
       "PR-AUC": 0.4036,
       "PR-AUC SD": 0.0232,
       "ROC-AUC": 0.7624,
-      "seconds": 20.2806
+      "seconds": 28.3812
     },
     {
       "model": "XGBoost",
@@ -52,7 +52,7 @@
       "PR-AUC": 0.4024,
       "PR-AUC SD": 0.0202,
       "ROC-AUC": 0.7611,
-      "seconds": 21.0372
+      "seconds": 27.124
     },
     {
       "model": "Random Forest",
@@ -60,7 +60,7 @@
       "PR-AUC": 0.4012,
       "PR-AUC SD": 0.0233,
       "ROC-AUC": 0.7588,
-      "seconds": 46.7431
+      "seconds": 59.3772
     },
     {
       "model": "HistGradientBoosting",
@@ -68,7 +68,7 @@
       "PR-AUC": 0.4008,
       "PR-AUC SD": 0.0199,
       "ROC-AUC": 0.7613,
-      "seconds": 23.8713
+      "seconds": 21.9394
     },
     {
       "model": "XGBoost",
@@ -76,7 +76,7 @@
       "PR-AUC": 0.4004,
       "PR-AUC SD": 0.0216,
       "ROC-AUC": 0.7585,
-      "seconds": 21.9205
+      "seconds": 25.2324
     },
     {
       "model": "Random Forest",
@@ -84,7 +84,7 @@
       "PR-AUC": 0.3975,
       "PR-AUC SD": 0.0252,
       "ROC-AUC": 0.7601,
-      "seconds": 38.0676
+      "seconds": 43.2908
     },
     {
       "model": "LightGBM",
@@ -92,7 +92,7 @@
       "PR-AUC": 0.3954,
       "PR-AUC SD": 0.0212,
       "ROC-AUC": 0.7555,
-      "seconds": 22.1979
+      "seconds": 24.4251
     },
     {
       "model": "LightGBM",
@@ -100,7 +100,7 @@
       "PR-AUC": 0.3942,
       "PR-AUC SD": 0.0214,
       "ROC-AUC": 0.7575,
-      "seconds": 21.2181
+      "seconds": 23.9484
     },
     {
       "model": "CatBoost",
@@ -108,7 +108,15 @@
       "PR-AUC": 0.3934,
       "PR-AUC SD": 0.0199,
       "ROC-AUC": 0.7609,
-      "seconds": 37.8003
+      "seconds": 44.5075
+    },
+    {
+      "model": "HistGradientBoosting",
+      "strategy": "SMOTEENN",
+      "PR-AUC": 0.391,
+      "PR-AUC SD": 0.0289,
+      "ROC-AUC": 0.7579,
+      "seconds": 61.9663
     },
     {
       "model": "CatBoost",
@@ -116,79 +124,71 @@
       "PR-AUC": 0.3907,
       "PR-AUC SD": 0.0225,
       "ROC-AUC": 0.7506,
-      "seconds": 42.2348
+      "seconds": 41.6386
     },
     {
       "model": "XGBoost",
       "strategy": "SMOTEENN",
-      "PR-AUC": 0.3901,
-      "PR-AUC SD": 0.0291,
+      "PR-AUC": 0.3897,
+      "PR-AUC SD": 0.0294,
       "ROC-AUC": 0.7598,
-      "seconds": 76.5495
-    },
-    {
-      "model": "HistGradientBoosting",
-      "strategy": "SMOTEENN",
-      "PR-AUC": 0.3899,
-      "PR-AUC SD": 0.0266,
-      "ROC-AUC": 0.7583,
-      "seconds": 72.741
+      "seconds": 77.4377
     },
     {
       "model": "LightGBM",
       "strategy": "SMOTEENN",
-      "PR-AUC": 0.385,
-      "PR-AUC SD": 0.0231,
-      "ROC-AUC": 0.7581,
-      "seconds": 73.3926
+      "PR-AUC": 0.3868,
+      "PR-AUC SD": 0.0235,
+      "ROC-AUC": 0.7585,
+      "seconds": 75.9698
     },
     {
       "model": "CatBoost",
       "strategy": "SMOTEENN",
-      "PR-AUC": 0.3845,
-      "PR-AUC SD": 0.0241,
-      "ROC-AUC": 0.7577,
-      "seconds": 99.1624
+      "PR-AUC": 0.3824,
+      "PR-AUC SD": 0.0242,
+      "ROC-AUC": 0.7567,
+      "seconds": 113.4996
     },
     {
       "model": "Random Forest",
       "strategy": "SMOTEENN",
-      "PR-AUC": 0.3792,
-      "PR-AUC SD": 0.0251,
-      "ROC-AUC": 0.7556,
-      "seconds": 105.9392
+      "PR-AUC": 0.3797,
+      "PR-AUC SD": 0.0256,
+      "ROC-AUC": 0.7554,
+      "seconds": 99.0326
     },
     {
       "model": "LightGBM",
       "strategy": "SMOTE",
-      "PR-AUC": 0.3784,
-      "PR-AUC SD": 0.0272,
-      "ROC-AUC": 0.7472,
-      "seconds": 28.1536
+      "PR-AUC": 0.377,
+      "PR-AUC SD": 0.0255,
+      "ROC-AUC": 0.7474,
+      "seconds": 36.025
     },
     {
       "model": "HistGradientBoosting",
       "strategy": "SMOTE",
-      "PR-AUC": 0.3752,
-      "PR-AUC SD": 0.0261,
-      "ROC-AUC": 0.744,
-      "seconds": 24.7029
-    },
-    {
-      "model": "XGBoost",
-      "strategy": "SMOTE",
-      "PR-AUC": 0.3725,
-      "PR-AUC SD": 0.0275,
-      "ROC-AUC": 0.7452,
-      "seconds": 28.1541
+      "PR-AUC": 0.3754,
+      "PR-AUC SD": 0.0249,
+      "ROC-AUC": 0.7448,
+      "seconds": 25.8326
     },
     {
       "model": "CatBoost",
       "strategy": "SMOTE",
-      "PR-AUC": 0.3717,
-      "PR-AUC SD": 0.0218,
-      "ROC-AUC": 0.7495,
-      "seconds": 54.1224
+      "PR-AUC": 0.3736,
+      "PR-AUC SD": 0.0229,
+      "ROC-AUC": 0.749,
+      "seconds": 60.7524
+    },
+    {
+      "model": "XGBoost",
+      "strategy": "SMOTE",
+      "PR-AUC": 0.3723,
+      "PR-AUC SD": 0.0272,
+      "ROC-AUC": 0.7452,
+      "seconds": 34.278
     },
     {
       "model": "Logistic Regression",
@@ -196,7 +196,7 @@
       "PR-AUC": 0.3709,
       "PR-AUC SD": 0.0286,
       "ROC-AUC": 0.749,
-      "seconds": 28.4621
+      "seconds": 25.2656
     },
     {
       "model": "Logistic Regression",
@@ -204,7 +204,7 @@
       "PR-AUC": 0.3685,
       "PR-AUC SD": 0.0277,
       "ROC-AUC": 0.7489,
-      "seconds": 24.9875
+      "seconds": 21.3268
     },
     {
       "model": "Random Forest",
@@ -212,7 +212,7 @@
       "PR-AUC": 0.3685,
       "PR-AUC SD": 0.0237,
       "ROC-AUC": 0.7448,
-      "seconds": 62.506
+      "seconds": 79.0337
     },
     {
       "model": "Logistic Regression",
@@ -220,7 +220,7 @@
       "PR-AUC": 0.3676,
       "PR-AUC SD": 0.0311,
       "ROC-AUC": 0.7458,
-      "seconds": 15.0445
+      "seconds": 14.8828
     },
     {
       "model": "Logistic Regression",
@@ -228,7 +228,7 @@
       "PR-AUC": 0.3657,
       "PR-AUC SD": 0.0267,
       "ROC-AUC": 0.7476,
-      "seconds": 70.8757
+      "seconds": 48.8918
     }
   ],
   "tuning": {
@@ -270,7 +270,7 @@
       "average predicted": 0.1172,
       "actual rate": 0.117,
       "PR-AUC": 0.4057,
-      "distinct scores": 28311.0
+      "distinct scores": 28319.0
     },
     "isotonic": {
       "Brier score": 0.086,
