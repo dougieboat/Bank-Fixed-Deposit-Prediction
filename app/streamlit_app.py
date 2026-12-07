@@ -326,8 +326,8 @@ with st.sidebar:
                    f"**{share_capture[share]:.0%} of the people who went on to subscribe**.")
     elif rule.startswith("Call whenever"):
         profit = st.number_input("What one fixed deposit earns the bank (euros)", 1, 10_000,
-                                 int(meta["value_per_subscription"]) * 5, step=5)
-        cost = st.number_input("What one call costs (euros)", 1, 1_000, 5, step=1,
+                                 int(meta.get("value_per_subscription", 50)), step=5)
+        cost = st.number_input("What one call costs (euros)", 1, 1_000, int(meta.get("cost_per_call", 5)), step=1,
                                help="Staff time, phone costs and so on.")
         call_cut = min(cost / profit, 0.99)
         list_share = None
