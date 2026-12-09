@@ -63,9 +63,19 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 
 /* side panel floats over the page instead of pushing it across */
 @media (min-width: 768px) {{
-  section[data-testid="stSidebar"] {{ position: fixed !important; top: 0; left: 0; height: 100vh; z-index: 999992;
+  section[data-testid="stSidebar"] {{ position: fixed !important; top: 0; left: 0; z-index: 999992;
+                                     height: 100dvh !important; max-height: 100dvh !important;
                                      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.18); }}
 }}
+/* Streamlit sets the panel's height to auto, so without the lines above its bottom fell off the screen */
+[data-testid="stSidebarContent"] {{ height: 100%; overflow-y: auto; }}
+
+/* call priority key at the foot of the side panel */
+.fd-tiers {{ border-radius: 14px; border: 1px solid rgba(128,128,128,0.25); padding: 10px 14px; margin-top: 0.3rem;
+            font-size: 0.9rem; line-height: 1.5; }}
+.fd-tiers-title {{ font-weight: 700; margin-bottom: 4px; }}
+.fd-tier {{ display: flex; align-items: baseline; gap: 8px; }}
+.fd-tier i {{ width: 9px; height: 9px; border-radius: 50%; flex: none; transform: translateY(-1px); }}
 
 /* header banner */
 .fd-hero {{ background: linear-gradient(120deg, {NAVY} 0%, #1d4777 55%, {BLUE} 100%); color: #fff;
@@ -351,8 +361,13 @@ with st.sidebar:
     with st.container(key="card_rule"):
         st.markdown(f"**Minimum chance to call: {pct(call_cut)}**")
         st.markdown(explain)
-    st.caption(f"Call priority: **High** is the top 10% of chances ({pct(cut_high)} or more), **Medium** the next 20% "
-               f"({pct(cut_medium)} or more), **Low** the rest.")
+    st.html(f"""
+<div class="fd-tiers">
+  <div class="fd-tiers-title">Call priority</div>
+  <div class="fd-tier"><i style="background:{BLUE}"></i><span><b>High</b>: top 10% of chances ({pct(cut_high)} or more)</span></div>
+  <div class="fd-tier"><i style="background:{ORANGE}"></i><span><b>Medium</b>: the next 20% ({pct(cut_medium)} or more)</span></div>
+  <div class="fd-tier"><i style="background:{GREY}"></i><span><b>Low</b>: the rest</span></div>
+</div>""")
 
 # ---------------------------------------------------------------------------
 # Header
