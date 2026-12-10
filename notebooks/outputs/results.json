@@ -255,11 +255,11 @@
   },
   "calendar_check": {
     "without month and day": {
-      "PR-AUC": 0.4808124291298963,
+      "PR-AUC": 0.4808124290705962,
       "ROC-AUC": 0.7157166476121626
     },
     "with month and day": {
-      "PR-AUC": 0.46328962221747594,
+      "PR-AUC": 0.4632896217935326,
       "ROC-AUC": 0.7247467053763604
     }
   },
