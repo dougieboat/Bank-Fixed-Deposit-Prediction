@@ -1,22 +1,23 @@
 # No theme.base here, so "System" follows the phone, computer or browser setting.
 # The light and dark palettes below are used when a visitor picks Light or Dark.
+# This project's look: aubergine, plum and emerald, with the Sora font.
 
 [theme]
-font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-baseRadius = "0.6rem"
+font = "Sora:https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap"
+headingFont = "Sora:https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap"
+baseRadius = "0.4rem"
 
 [theme.light]
-primaryColor = "#1f6fb2"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f2f5f9"
-textColor = "#14213d"
+primaryColor = "#8b4ba0"
+backgroundColor = "#fbf8fc"
+secondaryBackgroundColor = "#f1e9f4"
+textColor = "#2d1b3d"
 
 [theme.dark]
-primaryColor = "#5aa9e6"
-backgroundColor = "#0f1720"
-secondaryBackgroundColor = "#1b2633"
-textColor = "#e8edf3"
+primaryColor = "#c48ad6"
+backgroundColor = "#160f1c"
+secondaryBackgroundColor = "#241a2d"
+textColor = "#efe8f3"
 
 [client]
 toolbarMode = "minimal"

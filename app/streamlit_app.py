@@ -26,9 +26,10 @@ st.set_page_config(page_title="Bank Fixed Deposit Predictor", page_icon=":materi
                    layout="wide", initial_sidebar_state="collapsed")
 
 MAX_MB = 20  # same as server.maxUploadSize in .streamlit/config.toml
-NAVY, BLUE, ORANGE, GREY, GREEN = "#14213d", "#1f6fb2", "#e8772e", "#8a94a6", "#2e9e6b"
+# aubergine base, plum accent, emerald highlight, warm grey and rose (this project's own palette)
+BASE, PLUM, EMERALD, GREY, ROSE = "#2d1b3d", "#9a56ae", "#14805a", "#7d7585", "#b24c78"
 THEMES = {"Light": ":material/light_mode:", "System": ":material/contrast:", "Dark": ":material/dark_mode:"}
-TIERS = {"High": BLUE, "Medium": ORANGE, "Low": GREY}
+TIERS = {"High": PLUM, "Medium": EMERALD, "Low": GREY}
 NICE = {  # labels for the dropdown values
     "admin": "Admin", "blue-collar": "Blue-collar", "entrepreneur": "Entrepreneur", "housemaid": "Housemaid",
     "management": "Management", "retired": "Retired", "self-employed": "Self-employed", "services": "Services",
@@ -71,35 +72,37 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 [data-testid="stSidebarContent"] {{ height: 100%; overflow-y: auto; }}
 
 /* call priority key at the foot of the side panel */
-.fd-tiers {{ border-radius: 14px; border: 1px solid rgba(128,128,128,0.25); padding: 10px 14px; margin-top: 0.3rem;
+.fd-tiers {{ border-radius: 10px; border: 1px solid rgba(128,128,128,0.25); padding: 10px 14px; margin-top: 0.3rem;
             font-size: 0.9rem; line-height: 1.5; }}
 .fd-tiers-title {{ font-weight: 700; margin-bottom: 4px; }}
 .fd-tier {{ display: flex; align-items: baseline; gap: 8px; }}
-.fd-tier i {{ width: 9px; height: 9px; border-radius: 50%; flex: none; transform: translateY(-1px); }}
+.fd-tier i {{ width: 9px; height: 9px; border-radius: 2px; flex: none; transform: translateY(-1px) rotate(45deg); }}
 
 /* header banner */
-.fd-hero {{ background: linear-gradient(120deg, {NAVY} 0%, #1d4777 55%, {BLUE} 100%); color: #fff;
-           border-radius: 20px; padding: 30px 34px 26px; position: relative; overflow: hidden; margin-bottom: 0.4rem; }}
-.fd-hero::after {{ content: ""; position: absolute; right: -60px; top: -60px; width: 230px; height: 230px;
-                  border-radius: 50%; background: radial-gradient(circle, rgba(232,119,46,0.55), rgba(232,119,46,0) 70%); }}
+.fd-hero {{ background: radial-gradient(rgba(255,255,255,0.10) 1.2px, transparent 1.3px) 0 0 / 18px 18px,
+                        linear-gradient(135deg, {BASE} 0%, #4a2a5e 60%, #6d3a80 100%);
+           color: #fff; border-radius: 30px 30px 30px 6px; padding: 30px 34px 26px; position: relative; overflow: hidden;
+           margin-bottom: 0.4rem; border-bottom: 5px solid {EMERALD}; }}
+.fd-hero::after {{ content: ""; position: absolute; right: -40px; bottom: -90px; width: 260px; height: 260px;
+                  border-radius: 50%; background: radial-gradient(circle, rgba(20,128,90,0.55), rgba(20,128,90,0) 70%); }}
 .fd-eyebrow {{ text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; opacity: 0.8; font-weight: 600; }}
 .fd-hero h1 {{ color: #fff; font-size: 2.1rem; line-height: 1.2; margin: 0.35rem 0 0.4rem; padding: 0; font-weight: 800; }}
 .fd-hero p {{ max-width: 720px; opacity: 0.92; margin: 0 0 1rem; font-size: 1rem; }}
 .fd-chips {{ display: flex; flex-wrap: wrap; gap: 10px; }}
-.fd-chip {{ background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+.fd-chip {{ background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24); border-radius: 6px;
            padding: 5px 14px; font-size: 0.85rem; }}
-.fd-chip b {{ color: #ffd2b3; }}
+.fd-chip b {{ color: #9ff0cc; }}
 
 /* the calling-rule strip shown on each page */
-.fd-rule {{ display: flex; gap: 12px; align-items: center; border-radius: 14px; padding: 10px 16px; margin: 0.2rem 0 0.8rem;
-           background: rgba(232,119,46,0.10); border: 1px solid rgba(232,119,46,0.35); font-size: 0.93rem; }}
-.fd-rule .fd-dot {{ width: 10px; height: 10px; border-radius: 50%; background: {ORANGE}; flex: none; }}
+.fd-rule {{ display: flex; gap: 12px; align-items: center; border-radius: 4px 12px 12px 4px; padding: 10px 16px;
+           margin: 0.2rem 0 0.8rem; background: rgba(20,128,90,0.09); border-left: 5px solid {EMERALD}; font-size: 0.93rem; }}
+.fd-rule .fd-dot {{ width: 9px; height: 9px; border-radius: 2px; background: {EMERALD}; flex: none; transform: rotate(45deg); }}
 
 /* cards */
-[class*="st-key-card_"] {{ border-radius: 18px; border: 1px solid rgba(128,128,128,0.22);
-                          background: rgba(31,111,178,0.035); padding: 1.1rem 1.25rem 0.9rem; }}
-.fd-kpi {{ border-radius: 14px; padding: 14px 16px; background: rgba(128,128,128,0.08);
-          border-left: 5px solid var(--accent); height: 100%; }}
+[class*="st-key-card_"] {{ border-radius: 10px; border: 1px solid rgba(128,128,128,0.22);
+                          background: rgba(154,86,174,0.04); padding: 1.1rem 1.25rem 0.9rem; }}
+.fd-kpi {{ border-radius: 10px 10px 4px 4px; padding: 14px 16px 12px; background: rgba(128,128,128,0.08);
+          border-bottom: 5px solid var(--accent); height: 100%; }}
 .fd-kpi-label {{ font-size: 0.82rem; opacity: 0.75; font-weight: 600; }}
 .fd-kpi-value {{ font-size: 1.75rem; font-weight: 800; line-height: 1.25; }}
 .fd-kpi-note {{ font-size: 0.8rem; opacity: 0.7; }}
@@ -117,18 +120,18 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .fd-gauge-text span {{ font-size: 0.8rem; opacity: 0.7; }}
 @keyframes fd-pop {{ from {{ transform: scale(0.92); opacity: 0; }} to {{ transform: scale(1); opacity: 1; }} }}
 
-.fd-badge {{ display: inline-block; border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 0.85rem;
+.fd-badge {{ display: inline-block; border-radius: 6px; padding: 4px 14px; font-weight: 700; font-size: 0.85rem;
             color: #fff; background: var(--c); }}
-.fd-empty {{border: 1.5px dashed rgba(127,127,127,.35); border-radius: 18px; padding: 2.6rem 1.6rem;
+.fd-empty {{border: 1.5px dashed rgba(127,127,127,.35); border-radius: 10px; padding: 2.6rem 1.6rem;
             text-align: center; opacity: .9}}
 .fd-empty-icon {{width: 64px; height: 64px; margin: 0 auto .9rem; border-radius: 50%; display: grid;
-                place-items: center; font-size: 1.6rem; font-weight: 800; color: #1F6FB2;
-                background: rgba(31,111,178,.12)}}
+                place-items: center; font-size: 1.6rem; font-weight: 800; color: {PLUM};
+                background: rgba(154,86,174,.14)}}
 .fd-empty p {{margin: .6rem auto 0; max-width: 24rem; line-height: 1.5; opacity: .8}}
-.fd-verdict {{ border-radius: 14px; padding: 12px 14px; margin-top: 10px; background: rgba(128,128,128,0.08);
+.fd-verdict {{ border-radius: 4px 10px 10px 4px; padding: 12px 14px; margin-top: 10px; background: rgba(128,128,128,0.08);
               border-left: 5px solid var(--c); font-size: 0.93rem; }}
-.fd-step {{ border-radius: 16px; padding: 16px 18px; background: rgba(128,128,128,0.07); height: 100%; }}
-.fd-step b {{ display: block; color: {ORANGE}; font-size: 1.4rem; font-weight: 800; }}
+.fd-step {{ border-radius: 10px; padding: 16px 18px; background: rgba(128,128,128,0.07); height: 100%; }}
+.fd-step b {{ display: block; color: {EMERALD}; font-size: 1.4rem; font-weight: 800; }}
 </style>
 """)
 
@@ -239,7 +242,7 @@ def show_chart(chart, height):
                     width="stretch")
 
 
-def kpi(label, value, note="", accent=BLUE):
+def kpi(label, value, note="", accent=PLUM):
     return (f'<div class="fd-kpi" style="--accent:{accent}"><div class="fd-kpi-label">{label}</div>'
             f'<div class="fd-kpi-value">{value}</div><div class="fd-kpi-note">{note}</div></div>')
 
@@ -327,12 +330,12 @@ with st.sidebar:
     st.caption("Pick how your team decides who gets a call. The whole app follows this rule.")
     rule = st.radio(
         "How does your team decide?",
-        ["We have a set number of calls", "Call whenever a call pays for itself", "I will set the minimum chance"],
+        ["A set number of calls", "Call whenever a call pays for itself", "Choose the minimum chance"],
         captions=["Call the most promising part of the list, best first.",
                   "Compare what a deposit earns with what a call costs.",
                   "Call everyone above a chance you choose."])
-    if rule.startswith("We have"):
-        share = st.slider("Share of the list we can call", 5, 50, 20, step=5, format="%d%%")
+    if rule.startswith("A set number"):
+        share = st.slider("Share of the list the team can call", 5, 50, 20, step=5, format="%d%%")
         call_cut = share_cut[share]
         list_share = share / 100
         rule_short = f"call the top {share}% of the list"
@@ -364,8 +367,8 @@ with st.sidebar:
     st.html(f"""
 <div class="fd-tiers">
   <div class="fd-tiers-title">Call priority</div>
-  <div class="fd-tier"><i style="background:{BLUE}"></i><span><b>High</b>: top 10% of chances ({pct(cut_high)} or more)</span></div>
-  <div class="fd-tier"><i style="background:{ORANGE}"></i><span><b>Medium</b>: the next 20% ({pct(cut_medium)} or more)</span></div>
+  <div class="fd-tier"><i style="background:{PLUM}"></i><span><b>High</b>: top 10% of chances ({pct(cut_high)} or more)</span></div>
+  <div class="fd-tier"><i style="background:{EMERALD}"></i><span><b>Medium</b>: the next 20% ({pct(cut_medium)} or more)</span></div>
   <div class="fd-tier"><i style="background:{GREY}"></i><span><b>Low</b>: the rest</span></div>
 </div>""")
 
@@ -474,7 +477,7 @@ with tab_single:
       </div>
       <span class="fd-badge" style="--c:{colour}">{tier} priority</span>
     </div>
-    <div class="fd-verdict" style="--c:{GREEN if call_now else GREY}">
+    <div class="fd-verdict" style="--c:{EMERALD if call_now else GREY}">
       <b>{'Call this client in this round.' if call_now else 'Not in this round.'}</b>
       {'The chance is above the minimum of ' + pct(call_cut) + '.' if call_now
        else 'The chance is below the minimum of ' + pct(call_cut) + ' set by the calling rule.'}
@@ -508,7 +511,7 @@ with tab_single:
                     bars = base.mark_bar(cornerRadius=4, height=18).encode(
                         color=alt.Color("direction:N", legend=None,
                                         scale=alt.Scale(domain=["raises the chance", "lowers the chance"],
-                                                        range=[BLUE, ORANGE])))
+                                                        range=[PLUM, EMERALD])))
                     zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=GREY).encode(x="x:Q")
                     show_chart(bars + zero, 40 * len(drivers) + 60)
                     st.caption("Each bar compares this client with the same client given a typical value instead "
@@ -579,12 +582,12 @@ with tab_batch:
         reached = to_call["chance"].sum()
 
         kpi_row([
-            ("Clients on the list", f"{len(scored):,}", "", NAVY),
-            ("Clients to call", f"{len(to_call):,}", f"{len(to_call) / len(scored):.0%} of the list", BLUE),
+            ("Clients on the list", f"{len(scored):,}", "", BASE),
+            ("Clients to call", f"{len(to_call):,}", f"{len(to_call) / len(scored):.0%} of the list", PLUM),
             ("Expected subscriptions from those calls", f"{reached:,.0f}",
-             f"out of {expected:,.0f} if everyone were called", ORANGE),
+             f"out of {expected:,.0f} if everyone were called", EMERALD),
             ("Subscribers reached", f"{reached / max(expected, 1e-9):.0%}",
-             f"with {len(to_call) / len(scored):.0%} of the calls", GREEN),
+             f"with {len(to_call) / len(scored):.0%} of the calls", ROSE),
         ])
         st.write("")
 
@@ -598,9 +601,9 @@ with tab_batch:
             curve = curve.iloc[np.unique(np.linspace(0, len(curve) - 1, 101).round().astype(int))]
             curve = pd.concat([pd.DataFrame({"share": [0.0], "found": [0.0]}), curve])
             here = pd.DataFrame({"share": [len(to_call) / len(scored)], "found": [reached / max(expected, 1e-9)]})
-            line = alt.Chart(curve).mark_area(line={"color": BLUE, "strokeWidth": 3}, color=alt.Gradient(
-                gradient="linear", stops=[alt.GradientStop(color="rgba(31,111,178,0.05)", offset=0),
-                                          alt.GradientStop(color="rgba(31,111,178,0.35)", offset=1)],
+            line = alt.Chart(curve).mark_area(line={"color": PLUM, "strokeWidth": 3}, color=alt.Gradient(
+                gradient="linear", stops=[alt.GradientStop(color="rgba(154,86,174,0.05)", offset=0),
+                                          alt.GradientStop(color="rgba(154,86,174,0.35)", offset=1)],
                 x1=1, x2=1, y1=1, y2=0)).encode(
                 x=alt.X("share:Q", title="Share of the list called", axis=alt.Axis(format="%")),
                 y=alt.Y("found:Q", title="Subscribers found", axis=alt.Axis(format="%"), scale=alt.Scale(domain=[0, 1])),
@@ -608,11 +611,11 @@ with tab_batch:
                          alt.Tooltip("found:Q", title="Subscribers found", format=".0%")])
             diag = alt.Chart(pd.DataFrame({"share": [0, 1], "found": [0, 1]})).mark_line(
                 color=GREY, strokeDash=[5, 5]).encode(x="share:Q", y="found:Q")
-            dot = alt.Chart(here).mark_point(size=180, filled=True, color=ORANGE).encode(
+            dot = alt.Chart(here).mark_point(size=180, filled=True, color=EMERALD).encode(
                 x="share:Q", y="found:Q",
                 tooltip=[alt.Tooltip("share:Q", title="Your rule calls", format=".0%"),
                          alt.Tooltip("found:Q", title="and finds", format=".0%")])
-            label = alt.Chart(here).mark_text(align="left", dx=12, dy=12, color=ORANGE, fontWeight="bold").encode(
+            label = alt.Chart(here).mark_text(align="left", dx=12, dy=12, color=EMERALD, fontWeight="bold").encode(
                 x="share:Q", y="found:Q", text=alt.value("your calling rule"))
             show_chart(line + diag + dot + label, 300)
         with g2, st.container(key="card_tiers"):
@@ -654,12 +657,12 @@ with tab_model:
         f"Tested on **{meta['holdout_rows']:,} clients the model never saw** during training or tuning. "
         f"The model is **{meta['model']}**, using only what the bank knows before a call.")
     kpi_row([
-        ("Top 20% of the list", f"{share_capture[20]:.0%}", "of all subscribers reached (random: 20%)", BLUE),
+        ("Top 20% of the list", f"{share_capture[20]:.0%}", "of all subscribers reached (random: 20%)", PLUM),
         ("Top 10% of the list", f"{lift.iloc[0]['actual_rate']:.0%}", "of those clients subscribed "
-         f"(average: {pct(h['actual rate'], 0)})", ORANGE),
+         f"(average: {pct(h['actual rate'], 0)})", EMERALD),
         ("Predicted vs real", f"{pct(h['average predicted'])} vs {pct(h['actual rate'])}",
-         "predicted and real subscription rate", GREEN),
-        ("Ranking score (PR-AUC)", f"{h['PR-AUC']:.2f}", f"random calling: {h['actual rate']:.2f}", NAVY),
+         "predicted and real subscription rate", ROSE),
+        ("Ranking score (PR-AUC)", f"{h['PR-AUC']:.2f}", f"random calling: {h['actual rate']:.2f}", BASE),
     ])
     st.write("")
     p1, p2 = st.columns(2, gap="large")
@@ -671,8 +674,8 @@ with tab_model:
         hover = alt.selection_point(fields=["share"], nearest=True, on="pointerover", empty=False)
         base = alt.Chart(cap).encode(x=alt.X("share:Q", title="Share of the list called", axis=alt.Axis(format="%")),
                                      y=alt.Y("capture:Q", title="Subscribers reached", axis=alt.Axis(format="%")))
-        chart = (base.mark_line(color=BLUE, strokeWidth=3)
-                 + base.mark_point(size=90, filled=True, color=ORANGE).encode(
+        chart = (base.mark_line(color=PLUM, strokeWidth=3)
+                 + base.mark_point(size=90, filled=True, color=EMERALD).encode(
                      opacity=alt.condition(hover, alt.value(1), alt.value(0)),
                      tooltip=[alt.Tooltip("share:Q", title="Called", format=".0%"),
                               alt.Tooltip("capture:Q", title="Subscribers reached", format=".0%")]).add_params(hover)
@@ -687,7 +690,7 @@ with tab_model:
         show_chart(alt.Chart(lift_long).mark_bar(cornerRadiusEnd=3).encode(
             x=alt.X("decile:O", title="Group (1 = highest chances)", axis=alt.Axis(labelAngle=0)), xOffset="Series:N",
             y=alt.Y("Rate:Q", title="Subscription rate", axis=alt.Axis(format="%")),
-            color=alt.Color("Series:N", scale=alt.Scale(domain=["Real", "Predicted"], range=[BLUE, ORANGE]),
+            color=alt.Color("Series:N", scale=alt.Scale(domain=["Real", "Predicted"], range=[PLUM, EMERALD]),
                             legend=alt.Legend(orient="top", title=None)),
             tooltip=["decile", "Series", alt.Tooltip("Rate:Q", format=".1%")]), 300)
 
@@ -697,7 +700,7 @@ with tab_model:
                 '<div class="fd-muted">How much worse the ranking gets when one detail is shuffled.</div>')
         imp = pd.DataFrame(meta["importance"]).head(8)
         imp["detail"] = imp["column"].map(COLUMN_LABELS).fillna(imp["column"])
-        show_chart(alt.Chart(imp).mark_bar(cornerRadiusEnd=4, color=BLUE, height=18).encode(
+        show_chart(alt.Chart(imp).mark_bar(cornerRadiusEnd=4, color=PLUM, height=18).encode(
             x=alt.X("PR-AUC drop:Q", title="Drop in ranking score"), y=alt.Y("detail:N", sort="-x", title=None, axis=alt.Axis(labelLimit=220)),
             tooltip=["detail", alt.Tooltip("PR-AUC drop:Q", title="Drop", format=".3f")]), 290)
     with p4, st.container(key="card_time"):
