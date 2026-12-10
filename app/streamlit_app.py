@@ -132,6 +132,8 @@ header[data-testid="stHeader"] {{ background: transparent; }}
               border-left: 5px solid var(--c); font-size: 0.93rem; }}
 .fd-step {{ border-radius: 10px; padding: 16px 18px; background: rgba(128,128,128,0.07); height: 100%; }}
 .fd-step b {{ display: block; color: {EMERALD}; font-size: 1.4rem; font-weight: 800; }}
+/* let long button labels wrap on narrow screens instead of being cut off */
+.stButton button p, .stDownloadButton button p {{ white-space: normal; overflow: visible; text-overflow: clip; }}
 </style>
 """)
 
