@@ -60,7 +60,7 @@
   "recommendations": [
     {
       "title": "Rank every call list and work from the top",
-      "text": "Score each new call list in the app and call the highest chances first. With time for 20% of the list, we should expect to reach about half of the subscribers. If one deposit earns about ten times the cost of a call, calling everyone with a chance of 10% or more covers about a third of the list and reaches about two thirds of the subscribers.",
+      "text": "Score each new call list in the app and call the highest chances first. With time for 20% of the list, the bank should expect to reach about half of the subscribers. If one deposit earns about ten times the cost of a call, calling everyone with a chance of 10% or more covers about a third of the list and reaches about two thirds of the subscribers.",
       "effect": "About 2.7 times more subscribers per call than calling in random order.",
       "short": "20% of the calls reach about half the subscribers."
     },

@@ -27,7 +27,8 @@ R = json.loads((ROOT / "notebooks" / "outputs" / "results.json").read_text())
 M = json.loads((ROOT / "model" / "model_metadata.json").read_text())
 N = json.loads((ROOT / "presentation" / "insights.json").read_text())
 
-NAVY, BLUE, ORANGE, GREY, LIGHT = (colors.HexColor(c) for c in ("#14213d", "#1f6fb2", "#e8772e", "#5f6b7a", "#f3f5f9"))
+# this project's palette: aubergine base, plum accent, emerald highlight, warm grey, pale lilac
+BASE, PLUM, EMERALD, GREY, LIGHT = (colors.HexColor(c) for c in ("#2d1b3d", "#7b3f8c", "#14805a", "#6f6878", "#f6f1f8"))
 PAGE_W, PAGE_H = A4
 MARGIN = 2.2 * cm
 TEXT_W = PAGE_W - 2 * MARGIN
@@ -37,9 +38,9 @@ S = {
     "body": ParagraphStyle("body", parent=base["BodyText"], fontName="Helvetica", fontSize=11, leading=16, spaceAfter=8),
     "bullet": ParagraphStyle("bullet", parent=base["BodyText"], fontName="Helvetica", fontSize=11, leading=16,
                              leftIndent=14, bulletIndent=2, spaceAfter=4),
-    "h1": ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=18, leading=23, textColor=NAVY, spaceBefore=6,
+    "h1": ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=18, leading=23, textColor=BASE, spaceBefore=6,
                          spaceAfter=10, keepWithNext=1),
-    "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=13.5, leading=18, textColor=BLUE, spaceBefore=10,
+    "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=13.5, leading=18, textColor=PLUM, spaceBefore=10,
                          spaceAfter=6, keepWithNext=1),
     "caption": ParagraphStyle("caption", fontName="Helvetica-Oblique", fontSize=9.5, leading=13, textColor=GREY,
                               spaceBefore=3, spaceAfter=12),
@@ -47,18 +48,18 @@ S = {
     "cellb": ParagraphStyle("cellb", fontName="Helvetica-Bold", fontSize=9.5, leading=12.5, textColor=colors.white),
     "callout": ParagraphStyle("callout", fontName="Helvetica", fontSize=11, leading=16, backColor=LIGHT,
                               borderPadding=(8, 10, 8, 10), spaceBefore=6, spaceAfter=14, leftIndent=4, rightIndent=4),
-    "tile_value": ParagraphStyle("tile_value", fontName="Helvetica-Bold", fontSize=22, leading=26, textColor=NAVY),
+    "tile_value": ParagraphStyle("tile_value", fontName="Helvetica-Bold", fontSize=22, leading=26, textColor=BASE),
     "tile_label": ParagraphStyle("tile_label", fontName="Helvetica", fontSize=9.5, leading=12.5, textColor=GREY),
-    "card_title": ParagraphStyle("card_title", fontName="Helvetica-Bold", fontSize=12.5, leading=16, textColor=NAVY,
+    "card_title": ParagraphStyle("card_title", fontName="Helvetica-Bold", fontSize=12.5, leading=16, textColor=BASE,
                                  spaceAfter=3),
     "card_body": ParagraphStyle("card_body", fontName="Helvetica", fontSize=10.5, leading=14.5, spaceAfter=3),
     "card_effect": ParagraphStyle("card_effect", fontName="Helvetica-Oblique", fontSize=10, leading=13.5,
-                                  textColor=BLUE),
-    "number": ParagraphStyle("number", fontName="Helvetica-Bold", fontSize=20, leading=24, textColor=ORANGE,
+                                  textColor=PLUM),
+    "number": ParagraphStyle("number", fontName="Helvetica-Bold", fontSize=20, leading=24, textColor=EMERALD,
                              alignment=1),
     "title": ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=28, leading=34, textColor=colors.white),
     "subtitle": ParagraphStyle("subtitle", fontName="Helvetica", fontSize=14, leading=20,
-                               textColor=colors.HexColor("#cadcfc")),
+                               textColor=colors.HexColor("#dccbe5")),
 }
 story = []
 fig_no = [0]
@@ -103,12 +104,12 @@ def table(rows, widths, header=True):
     data = [[Paragraph(str(c), S["cellb"] if header and i == 0 else S["cell"]) for c in row]
             for i, row in enumerate(rows)]
     t = Table(data, colWidths=[w * TEXT_W for w in widths], repeatRows=1 if header else 0)
-    style = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#d5dae3")),
+    style = [("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e3d9e8")),
              ("VALIGN", (0, 0), (-1, -1), "TOP"),
              ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
              ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, LIGHT])]
     if header:
-        style.append(("BACKGROUND", (0, 0), (-1, 0), NAVY))
+        style.append(("BACKGROUND", (0, 0), (-1, 0), BASE))
     t.setStyle(TableStyle(style))
     # keep a sub-heading or a line ending in ':' together with the table that follows it
     lead = []
@@ -128,6 +129,7 @@ def tiles(items):
     t = Table([cells], colWidths=[TEXT_W / len(items)] * len(items))
     t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), LIGHT), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                            ("LINEBEFORE", (1, 0), (-1, -1), 4, colors.white),
+                           ("LINEBELOW", (0, 0), (-1, -1), 3, PLUM),
                            ("TOPPADDING", (0, 0), (-1, -1), 10), ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
                            ("LEFTPADDING", (0, 0), (-1, -1), 10)]))
     story.extend([t, Spacer(1, 12)])
@@ -137,16 +139,19 @@ def cards(items):
     """Numbered recommendation cards."""
     for n, r in enumerate(items, 1):
         body = [Paragraph(r["title"], S["card_title"]), Paragraph(r["text"], S["card_body"]),
-                Paragraph(f"What we expect: {r['effect']}", S["card_effect"])]
+                Paragraph(f"Expected effect: {r['effect']}", S["card_effect"])]
         t = Table([[Paragraph(str(n), S["number"]), body]], colWidths=[1.3 * cm, TEXT_W - 1.3 * cm])
         t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), LIGHT), ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                               ("LINEBEFORE", (0, 0), (0, 0), 3, ORANGE),
+                               ("LINEABOVE", (0, 0), (-1, 0), 2.5, EMERALD),
                                ("TOPPADDING", (0, 0), (-1, -1), 9), ("BOTTOMPADDING", (0, 0), (-1, -1), 9)]))
         story.append(KeepTogether([t, Spacer(1, 8)]))
 
 
 def on_page(canvas, doc):
     canvas.saveState()
+    canvas.setStrokeColor(PLUM)
+    canvas.setLineWidth(0.6)
+    canvas.line(MARGIN, 1.55 * cm, PAGE_W - MARGIN, 1.55 * cm)
     canvas.setFont("Helvetica", 8.5)
     canvas.setFillColor(GREY)
     canvas.drawString(MARGIN, 1.2 * cm, "Bank fixed deposit prediction: who to call first")
@@ -156,9 +161,21 @@ def on_page(canvas, doc):
 
 def on_cover(canvas, doc):
     canvas.saveState()
-    canvas.setFillColor(NAVY)
+    canvas.setFillColor(BASE)
     canvas.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
-    canvas.setFillColor(ORANGE)
+    canvas.setFillColor(PLUM)
+    corner = canvas.beginPath()
+    corner.moveTo(PAGE_W, PAGE_H)
+    corner.lineTo(PAGE_W - 7 * cm, PAGE_H)
+    corner.lineTo(PAGE_W, PAGE_H - 7 * cm)
+    corner.close()
+    canvas.drawPath(corner, fill=1, stroke=0)
+    canvas.setFillColor(colors.HexColor("#4a2f5c"))
+    for row in range(14):
+        for col in range(8):
+            canvas.circle(PAGE_W - 1.5 * cm - col * 0.6 * cm, 3 * cm + row * 0.6 * cm, 0.05 * cm, fill=1, stroke=0)
+    canvas.setFillColor(EMERALD)
+    canvas.rect(0, 0, PAGE_W, 1.1 * cm, fill=1, stroke=0)
     canvas.rect(MARGIN, PAGE_H - 6.7 * cm, 3 * cm, 0.18 * cm, fill=1, stroke=0)
     canvas.restoreState()
 
@@ -173,9 +190,9 @@ ops = R["holdout_operating"]
 fc = R["forecast"][0]
 T = N["technical"]
 SOURCE = ('Moro, S., Rita, P. and Cortez, P. (2014). <i>Bank Marketing</i> [Dataset]. University of California, Irvine (UCI) '
-          'Machine Learning Repository. <link href="https://doi.org/10.24432/C5K306" color="#1f6fb2">'
+          'Machine Learning Repository. <link href="https://doi.org/10.24432/C5K306" color="#7b3f8c">'
           'https://doi.org/10.24432/C5K306</link>. Licensed under '
-          '<link href="https://creativecommons.org/licenses/by/4.0/" color="#1f6fb2">CC BY 4.0</link>.')
+          '<link href="https://creativecommons.org/licenses/by/4.0/" color="#7b3f8c">CC BY 4.0</link>.')
 RULE_NAMES = {"Top 10% of the list": "Call the top 10% of the list",
               "Top 20% of the list": "Call the top 20% of the list",
               "Top 30% of the list": "Call the top 30% of the list",
@@ -194,8 +211,8 @@ story += [Spacer(1, 5.2 * cm),
           Paragraph("Douglas Boateng", S["subtitle"]),
           Paragraph(date.today().strftime("%B %Y"), S["subtitle"]),
           Spacer(1, 14),
-          Paragraph(f'Live app: <link href="{M["app_url"]}" color="#e8772e">{M["app_url"]}</link>', S["subtitle"]),
-          Paragraph(f'Code and notebook: <link href="{M["repo_url"]}" color="#e8772e">{M["repo_url"]}</link>',
+          Paragraph(f'Live app: <link href="{M["app_url"]}" color="#7fe0b4">{M["app_url"]}</link>', S["subtitle"]),
+          Paragraph(f'Code and notebook: <link href="{M["repo_url"]}" color="#7fe0b4">{M["repo_url"]}</link>',
                     S["subtitle"])]
 
 # ---------------------------------------------------------------------------
@@ -210,12 +227,12 @@ tiles([(f"{data['rows']:,}", "phone calls, May 2008 to November 2010"),
        (f"{fc['expected']:,.0f}", f"subscriptions expected by the model, against {fc['actual']:,.0f} really made")])
 for para in N["summary"]:
     p(para)
-p("<b>What we recommend</b>")
+p("<b>Recommendations</b>")
 bullets([f"<b>{r['title']}.</b> {r['short']}" for r in N["recommendations"]])
 
 story.append(PageBreak())
 story.append(Paragraph("Contents", S["h1"]))
-bullets(["At a glance", "1. Why this matters", "2. What we set out to do", "3. The data in brief", "4. What we found",
+bullets(["At a glance", "1. Why this matters", "2. What the project set out to do", "3. The data in brief", "4. What the analysis found",
          "5. How well the model works", "6. Recommendations", "7. Limitations", "8. Using the app",
          "Technical appendix: cleaning, missing values, what the model may use, how it was tested, model choice "
          "and tuning, calibration, full results, what the model relies on, glossary, metric definitions and the "
@@ -228,7 +245,7 @@ h1("1. Why this matters")
 for para in N["introduction"]:
     p(para)
 
-h1("2. What we set out to do")
+h1("2. What the project set out to do")
 p("The project had five objectives:")
 for n, o in enumerate(N["objectives"], 1):
     story.append(Paragraph(o, S["bullet"], bulletText=f"{n}."))
@@ -239,12 +256,12 @@ table([["Item", "Detail"],
        ["Dataset", "Bank Marketing, University of California, Irvine (UCI) Machine Learning Repository (dataset 222), "
                    "full version"],
        ["Size", f"{data['rows']:,} phone calls, one per client, from May 2008 to November 2010"],
-       ["What we know per call", "Client details (age, job, marital status, education), money (balance, loans, "
+       ["What the bank knows per call", "Client details (age, job, marital status, education), money (balance, loans, "
                                  "credit default), how and when the client was contacted, and earlier campaigns"],
        ["Outcome", f"Did the client take a fixed deposit? {pct(data['subscription_rate'])} did"],
        ["Source", SOURCE]], [0.25, 0.75])
 
-h1("4. What we found")
+h1("4. What the analysis found")
 for n, f in enumerate(N["findings"], 1):
     h2(f"{n}. {f['title']}")
     p(f["text"])
@@ -253,7 +270,7 @@ for n, f in enumerate(N["findings"], 1):
 
 h1("5. How well the model works")
 p(f"The model was tested on {split['holdout_rows']:,} clients it had never seen. Each client got a chance of "
-  "subscribing, the list was sorted from the highest chance down, and we checked what each calling rule would "
+  "subscribing, the list was sorted from the highest chance down, and each calling rule was checked for what it would "
   "have achieved:")
 rules = [k for k in RULE_NAMES if k in ops]
 table([["Calling rule", "Share of the list called", "Of those called, said yes", "Subscribers reached",
@@ -279,7 +296,7 @@ bullets(N["limitations"])
 
 story.append(Spacer(1, 10))
 h1("8. Using the app", new_page=False)
-p(f'The model is live at <link href="{M["app_url"]}" color="#1f6fb2">{M["app_url"]}</link>. It uses the same '
+p(f'The model is live at <link href="{M["app_url"]}" color="#7b3f8c">{M["app_url"]}</link>. It uses the same '
   "saved model described in this report, so a client is cleaned and scored exactly as in testing.")
 bullets(N["app_points"])
 
@@ -294,7 +311,7 @@ for para in T["cleaning_notes"]:
     p(para)
 table([["Column", "Problem", "Rule"]] + [[c["field"], c["problem"], c["rule"]] for c in T["cleaning_rules"]],
       [0.18, 0.4, 0.42])
-figure("histograms_before_after.png", "The same histograms before (grey) and after (blue) cleaning.", max_h=15 * cm)
+figure("histograms_before_after.png", "The same histograms before (grey) and after (plum) cleaning.", max_h=15 * cm)
 h2("B. Missing values")
 table([["Column", "Missing", "Rate if missing", "Rate if present", "Decision"]] + T["missing_table"],
       [0.18, 0.12, 0.15, 0.15, 0.4])
@@ -373,7 +390,7 @@ h2("K. Data source and licence")
 p(SOURCE)
 p('Paper: Moro, S., Cortez, P. and Rita, P. (2014). A data-driven approach to predict the success of bank '
   'telemarketing. <i>Decision Support Systems</i>, 62, 22-31. '
-  '<link href="https://doi.org/10.1016/j.dss.2014.03.001" color="#1f6fb2">https://doi.org/10.1016/j.dss.2014.03.001</link>')
+  '<link href="https://doi.org/10.1016/j.dss.2014.03.001" color="#7b3f8c">https://doi.org/10.1016/j.dss.2014.03.001</link>')
 p("The data is shared under the Creative Commons Attribution 4.0 International licence, which allows reuse with "
   "credit to the creators. The code in the repository is under the MIT licence.")
 
