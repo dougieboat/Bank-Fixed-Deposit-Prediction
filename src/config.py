@@ -4,10 +4,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-REPO_URL = "https://github.com/dougieboat/Bank-Fixed-Deposit-Prediction"
+REPO_URL = "https://github.com/dougieboat/bank-fixed-deposit-prediction"
 APP_URL = "https://bank-fixed-deposit-predictor.streamlit.app"
 DATA_PATH = ROOT / "data" / "bank_marketing.csv"
-DATA_URL = "https://raw.githubusercontent.com/dougieboat/Bank-Fixed-Deposit-Prediction/main/data/bank_marketing.csv"
+DATA_URL = "https://raw.githubusercontent.com/dougieboat/bank-fixed-deposit-prediction/main/data/bank_marketing.csv"
 SETTINGS_PATH = ROOT / "notebooks" / "outputs" / "model_settings.json"
 RESULTS_PATH = ROOT / "notebooks" / "outputs" / "results.json"
 HOLDOUT_PATH = ROOT / "notebooks" / "outputs" / "holdout_scores.csv"

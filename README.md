@@ -101,8 +101,8 @@ tests/          pytest suite
 You need Python 3.14.
 
 ```bash
-git clone https://github.com/dougieboat/Bank-Fixed-Deposit-Prediction.git
-cd Bank-Fixed-Deposit-Prediction
+git clone https://github.com/dougieboat/bank-fixed-deposit-prediction.git
+cd bank-fixed-deposit-prediction
 python -m venv .venv
 .venv\Scripts\activate          # on macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt

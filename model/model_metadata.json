@@ -61,7 +61,7 @@
     ]
   },
   "app_url": "https://bank-fixed-deposit-predictor.streamlit.app",
-  "repo_url": "https://github.com/dougieboat/Bank-Fixed-Deposit-Prediction",
+  "repo_url": "https://github.com/dougieboat/bank-fixed-deposit-prediction",
   "train_rows": 36169,
   "holdout_rows": 9042,
   "train_rate": 0.11697862810694241,
